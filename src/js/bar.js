@@ -5,7 +5,7 @@
  * Everything in it is a mirror of the real elements, so the engine keeps full
  * control: the figure copies [data-mwp="est-figure"], the pips copy the
  * [data-mwp="pstep"] states, and the button clicks the real Next (or, from the
- * last stage on, "See assessment" / "Book a consultation").
+ * last stage on, "Get in touch", which opens the sheet holding the contact form).
  * Tapping the figure opens or closes the breakdown sheet (.is-open on the
  * graph column). Styling is in bar.css; the button carries the shared
  * IWA Btn classes, so it matches the Webflow buttons.
@@ -20,8 +20,6 @@
   var dock = root.querySelector('[data-mwp="graph-col"]');
   if (!main || !fig) return;
   var psteps = [].slice.call(root.querySelectorAll('[data-mwp="pstep"]'));
-  var see = root.querySelector('[data-mwp="cta-see"]');
-  var book = root.querySelector('[data-mwp="cta-book"]');
 
   var bar = document.createElement('div');
   bar.setAttribute('data-mwp', 'bar');
@@ -49,16 +47,9 @@
     barNext = q('[data-mwp="bar-next"]');
 
   /* The button's job depends on where the visitor is: Next during the
-     questions, then See assessment, then Book. The engine shows and hides the
-     summary buttons with inline display, so visibility says which applies. */
-  function shown(el) { return !!el && el.style.display !== 'none'; }
-  function target() {
-    if (root.classList.contains('mwp-cta-active')) {
-      if (shown(see)) return see;
-      if (shown(book)) return book;
-    }
-    return main;
-  }
+     questions, then "Get in touch" (engine adds .mwp-cta-active) which opens the
+     sheet with the contact form. */
+  function contact() { return root.classList.contains('mwp-cta-active'); }
 
   /* Only write when something changed: the observer below watches the whole
      widget, bar included, so an unconditional write would retrigger sync(). */
@@ -76,16 +67,20 @@
     setAttr(barPipsEl, 'aria-valuenow', String(Math.max(n, 1)));
     setAttr(barPipsEl, 'aria-valuetext', 'Step ' + Math.max(n, 1) + ' of ' + psteps.length);
     setAttr(barBack, 'aria-disabled', back && !back.disabled && back.getAttribute('aria-disabled') !== 'true' ? 'false' : 'true');
-    var t = target();
-    setText(barNext, (t.textContent || '').replace(/\s+/g, ' ').trim() || 'Next');
-    setAttr(barNext, 'aria-disabled', t.getAttribute('aria-disabled') === 'true' ? 'true' : 'false');
+    setText(barNext, contact() ? 'Get in touch' : 'Next');
+    setAttr(barNext, 'aria-disabled', !contact() && main.getAttribute('aria-disabled') === 'true' ? 'true' : 'false');
     setAttr(barEst, 'aria-expanded', dock && dock.classList.contains('is-open') ? 'true' : 'false');
   }
 
   barNext.addEventListener('click', function (e) {
     e.preventDefault();
     if (barNext.getAttribute('aria-disabled') === 'true') return;
-    target().click();
+    if (contact()) {
+      if (dock) dock.classList.add('is-open');
+      sync();
+      return;
+    }
+    main.click();
   });
   barBack.addEventListener('click', function (e) {
     e.preventDefault();
@@ -102,6 +97,5 @@
     var mo = new MutationObserver(sync);
     mo.observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'aria-disabled', 'disabled'] });
     mo.observe(fig, { childList: true, characterData: true, subtree: true });
-    [see, book].forEach(function (b) { if (b) mo.observe(b, { childList: true, characterData: true, subtree: true }); });
   }
 })();

@@ -1,6 +1,6 @@
 /* MWP Estimate — functional CSS.
- * Stage/result visibility is engine-driven (inline display), so every stage
- * and the result panel stay visible in the Webflow Designer canvas.
+ * Stage visibility is engine-driven (inline display), so every stage
+ * and the contact form stay visible in the Webflow Designer canvas.
  * Visual styling lives on Webflow classes (IWA *, MWP *); this file only
  * covers states and elements the Style panel can't express.
  */
@@ -31,13 +31,6 @@
 #mwp-adv [data-fill='content'] { background: var(--coral); }
 #mwp-adv [data-fill='assets'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
 #mwp-adv [data-fill='func'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
-
-#mwp-adv [data-mwp='result-type'] { color: #fff; }
-#mwp-adv [data-mwp='result-type'][data-type='standard'] { background: var(--teal); }
-#mwp-adv [data-mwp='result-type'][data-type='brand-led'] { background: var(--raspberry); }
-#mwp-adv [data-mwp='result-type'][data-type='content-led'] { background: var(--coral); }
-#mwp-adv [data-mwp='result-type'][data-type='asset-led'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
-#mwp-adv [data-mwp='result-type'][data-type='complex'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
 
 #mwp-adv [data-fill].is-preview {
   opacity: 0.55;
@@ -75,33 +68,8 @@
   opacity: 0.5;
 }
 #mwp-adv [data-f] { display: none; }
-#mwp-adv [data-mwp='send'][hidden] { display: none; }
-
-/* Star rating */
-#mwp-adv [data-mwp='rating'] { margin-top: 2px; }
-#mwp-adv [data-mwp='rate-label'] {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-#mwp-adv [data-mwp='stars'] {
-  display: flex;
-  gap: 4px;
-}
-#mwp-adv [data-rate] {
-  font-size: 1.5rem;
-  line-height: 1;
-  color: #d0d5da;
-  cursor: pointer;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-#mwp-adv [data-rate].is-on { color: #f5b301; }
-#mwp-adv input[data-mwp='rating-value'] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   #mwp-adv [data-fill] { transition: none; }
 }
 
-/* Result screen: the Website block. Webflow styles the other four (is-brand, is-content, is-assets, is-complex). */
-#mwp-adv .mwp-reco.is-website { border-left: 5px solid var(--teal); }

@@ -26,14 +26,12 @@ When you move the live page over from its inline embeds, follow [docs/webflow-se
 ```
 src/js/
   prefs.js         Default settings (window.MWP_PREFS). Pages can override top-level keys.
-  engine.js        Stages, answers, pricing, live graph, result panel, hidden form sync.
-  rating.js        Star rating widgets.
-  tips.js          "How to keep cost and time down" tips on the result screen.
+  engine.js        Stages, answers, pricing, live graph, contact form reveal and submit, hidden form sync.
   dock.js          Estimate breakdown sheet behaviour at 991px and below (open/close, compact tiles).
   bar.js           Tablet/mobile sticky bottom bar: Back arrow, estimated investment, Next, step 1–6 strip.
   next-top.js      Extra Next button beside each question; disabled state for both Next buttons.
 src/css/
-  assessment.css   Functional CSS: bar fills, badges, JS-toggled states, rating.
+  assessment.css   Functional CSS: bar fills, JS-toggled states.
   dock.css         Mobile dock rules that depend on JS-toggled parent classes.
   next-top.css     Top Next button: no-wrap and disabled state.
   bar.css          Tablet/mobile bottom bar layout (991px and below).
@@ -53,7 +51,7 @@ npm test        # builds, then runs the smoke test on both bundles
 
 The build joins the modules in dependency order, with prefs before engine, and wraps them in one DOM-ready runner. That means the bundle works whether it loads in `<head>`, with `defer`, or in the footer. A guard stops it running twice if it's included twice.
 
-The smoke test checks the headline behaviour: the figure starts at £0, goes to £500 after stage 1, and a known set of answers gives the same range as the live page. It also checks the result type and the tips.
+The smoke test checks the headline behaviour: the figure starts at £0, goes to £500 after stage 1, and a known set of answers gives the same range as the live page. It also checks the contact form reveal, hidden fields and submit.
 
 ## Docs
 

@@ -21,7 +21,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 
 const label = () => q('[data-mwp="stage-label"]').textContent;
 assert.equal(label(), 'Step 1 of 6 — Your project', 'step label on load');
-assert.equal(q('[data-mwp="graph-h"]').textContent, 'Your estimate so far', 'side panel heading during questions');
+assert.equal(q('[data-mwp="graph-h"]').textContent, 'What’s shaping your estimate', 'side panel heading during questions');
 assert.equal(q('[data-mwp="graph-sub"]').textContent, 'Answer the questions, the price updates as you go', 'side panel sub-heading during questions');
 assert.equal(fig(), '£0', 'starts at £0');
 const top1 = q('[data-stage="project_type"] [data-mwp="next-top"]');
@@ -47,108 +47,32 @@ pick('website_size', 'medium');
 assert.equal(fig(), '£1,000–£3,000', 'medium website base');
 pick('website_size', 'small');
 const vis = (s) => q(s).style.display !== 'none';
-assert.ok(!vis('[data-mwp="sum-cta"]'), 'summary buttons hidden before the last stage');
+assert.ok(!vis('[data-mwp="contact"]'), 'contact form hidden before the last stage');
 next(); pick('brand_state', 'logo-only'); next(); pick('content_state', 'some'); next(); pick('visual_assets', 'some-imagery'); next();
 pick('features', 'blog'); pick('features', 'booking');
-// Last stage: Next goes, the summary box offers Book + See assessment
+// Last stage: Next goes, the contact form and phone / email row appear under the total
 assert.ok(!vis('[data-mwp="next"]'), 'Next hidden on the last stage');
 assert.ok(!vis('[data-stage="features"] [data-mwp="next-top"]'), 'top Next hidden on the last stage');
 assert.ok(vis('[data-mwp="back"]'), 'Back stays');
-assert.ok(vis('[data-mwp="sum-cta"]') && vis('[data-mwp="cta-book"]') && vis('[data-mwp="cta-see"]'), 'both summary buttons on the last stage');
+assert.ok(R.querySelectorAll('[data-mwp="contact"]').length === 2 && [...R.querySelectorAll('[data-mwp="contact"]')].every((e) => e.style.display !== 'none' && !e.hasAttribute('hidden')), 'contact group shown on the last stage');
 assert.ok(R.classList.contains('mwp-cta-active'));
-q('[data-mwp="cta-see"]').click();
+assert.equal(q('[data-f="project_type"]').value, 'new-site', 'hidden fields carry the answers');
+assert.equal(q('[data-f="features"]').value, 'blog, booking', 'features carried');
+assert.ok(Number(q('[data-f="estimate_min"]').value) > 0, 'estimate_min filled');
+assert.ok(!R.querySelector('[data-f="result_type"]'), 'no result_type field any more');
+// Submit: invalid form does not submit, valid form does
+let submitted = 0;
+q('#cf').addEventListener('submit', (e) => { e.preventDefault(); submitted++; });
+q('[data-mwp="submit"]').click();
+assert.equal(submitted, 0, 'empty form is not submitted');
+q('[data-mwp="book-first"]').value = 'Test';
+q('#cf [type=email]').value = 'a@b.co';
+q('[data-mwp="submit"]').click();
+assert.equal(submitted, 1, 'valid form submits through the tricolour button');
+// Going back hides the form again
+q('[data-mwp="back"]').click();
+assert.ok(!vis('[data-mwp="contact"]'), 'contact hidden again after Back');
 await tick();
-assert.equal(q('[data-mwp="result"]').getAttribute('data-active'), 'true', 'See assessment shows the result');
-assert.ok(vis('[data-mwp="result"]') && !vis('[data-mwp="book-panel"]'));
-assert.ok(vis('[data-mwp="cta-book"]') && !vis('[data-mwp="cta-see"]'), 'result view: summary keeps only Book');
-assert.equal(label(), 'Your results');
-assert.equal(fig(), '£1,250–£4,000', 'worked example in docs/pricing-model.md');
-assert.equal(q('[data-f="result_type"]').value, 'content-led');
-assert.equal(R.querySelectorAll('[data-mwp="tip"]').length, 4, 'four tips apply (content, brand, features, shared)');
-assert.equal(q('[data-mwp="graph-h"]').textContent, 'What makes up the cost', 'result heading');
-const summary = q('[data-mwp="shaping"]').textContent;
-assert.equal(
-  summary,
-  'You’re planning a new website (up to five pages), with a logo already in place, content that needs shaping and some existing imagery, plus a blog and a booking system. It’s a clear brief and a sensible place to start.',
-  'summary paragraph'
-);
-assert.equal(q('[data-f="recommendation"]').value, summary, 'summary is sent as the recommendation');
-const boxes = [...R.querySelectorAll('[data-mwp="reco"]')];
-assert.deepEqual(boxes.map((b) => b.querySelector('h4').textContent), ['Your website', 'Your brand', 'Your content', 'Your images', 'Your functionality'], 'five blocks, in order');
-assert.ok(boxes.every((b) => b.classList.contains('mwp-reco')), 'blocks carry the mwp-reco class');
-assert.ok(boxes[0].classList.contains('is-website') && boxes[4].classList.contains('is-complex'), 'block colour classes');
-assert.ok(boxes[2].textContent.includes('shaping something rough'), 'content block follows the content answer');
-assert.ok(boxes[4].textContent.includes('firm ideas'), 'functionality block: features picked');
-assert.ok(boxes[4].textContent.includes('The estimate for a booking system allows for a full custom build.'), 'off-the-shelf note names the booking system only (blog is covered by Webflow)');
-assert.ok(boxes[4].textContent.includes('Off-the-shelf tools can often cover this for much less'), 'off-the-shelf note wording');
-assert.ok(R.classList.contains('mwp-result-active'), 'result flag for the dock');
-q('[data-mwp="cta-book"]').click();
-await tick();
-assert.ok(vis('[data-mwp="book-panel"]') && !vis('[data-mwp="result"]'), 'Book shows the booking panel');
-assert.equal(q('[data-mwp="book-panel"]').getAttribute('data-active'), 'true');
-assert.equal(q('[data-mwp="book"]').hidden, false, 'booking form visible');
-assert.ok(vis('[data-mwp="cta-see"]') && !vis('[data-mwp="cta-book"]'), 'book view: summary offers See assessment');
-assert.equal(label(), 'Book a free chat');
-assert.ok(R.classList.contains('mwp-book-active') && !R.classList.contains('mwp-result-active'));
-q('[data-mwp="cta-see"]').click();
-assert.ok(vis('[data-mwp="result"]'), 'back to the assessment');
-assert.equal(R.querySelectorAll('[data-mwp="tip"]').length, 4, 'tips still there');
-
-// Second walk: "not sure" size, help with brand and writing, little imagery, no features, an improvement note.
-{
-  const d2 = new JSDOM(`<!doctype html><body>${readFileSync('test/fixture.html', 'utf8')}</body>`, { runScripts: 'outside-only' });
-  const w2 = d2.window;
-  w2.matchMedia = () => ({ matches: false });
-  w2.HTMLElement.prototype.scrollIntoView = function () {};
-  w2.scrollTo = function () {};
-  w2.MWP_PREFS = { improvementNote: 'Extra note for improvements.' };
-  w2.eval(readFileSync(process.argv[2] || 'dist/mwp-estimate.js', 'utf8'));
-  if (w2.document.readyState === 'loading') await new Promise((r) => w2.document.addEventListener('DOMContentLoaded', r));
-  const R2 = w2.document.getElementById('mwp-adv');
-  const q2 = (s) => R2.querySelector(s);
-  const pick2 = (stage, id) => q2(`[data-stage="${stage}"] [data-answer-id="${id}"]`).click();
-  const next2 = () => q2('[data-mwp="next"]').click();
-  pick2('project_type', 'improvement'); next2();
-  pick2('website_size', 'notsure'); next2();
-  pick2('brand_state', 'brand-help'); next2();
-  pick2('content_state', 'help'); next2();
-  pick2('visual_assets', 'little'); next2();
-  q2('[data-mwp="cta-see"]').click();
-  assert.equal(q2('[data-mwp="est-figure"]').textContent, '£1,750–£2,500', 'not-sure size uses the small content price; brand help £150–£300; little imagery £250–£500');
-  assert.equal(
-    q2('[data-mwp="shaping"]').textContent,
-    'You’re planning improvements to your existing website, with brand work still to do, content still to be written and little imagery so far. It’s a clear brief and a sensible place to start.'
-  );
-  const bx = [...R2.querySelectorAll('[data-mwp="reco"]')];
-  assert.ok(bx[0].textContent.includes('Extra note for improvements.'), 'improvement note added to Your website');
-  assert.ok(bx[2].textContent.includes('starting from scratch'), 'content block for "write it for us"');
-  assert.ok(bx[4].textContent.includes('no-pressure, zero-obligation chat'), 'functionality block: no features picked');
-  assert.equal(q2('[data-f="result_type"]').value, 'brand-led');
-}
-// Third walk: a blog only (built into Webflow), so no off-the-shelf note.
-{
-  const d3 = new JSDOM(`<!doctype html><body>${readFileSync('test/fixture.html', 'utf8')}</body>`, { runScripts: 'outside-only' });
-  const w3 = d3.window;
-  w3.matchMedia = () => ({ matches: false });
-  w3.HTMLElement.prototype.scrollIntoView = function () {};
-  w3.scrollTo = function () {};
-  w3.eval(readFileSync(process.argv[2] || 'dist/mwp-estimate.js', 'utf8'));
-  if (w3.document.readyState === 'loading') await new Promise((r) => w3.document.addEventListener('DOMContentLoaded', r));
-  const R3 = w3.document.getElementById('mwp-adv');
-  const q3 = (s) => R3.querySelector(s);
-  const pick3 = (stage, id) => q3(`[data-stage="${stage}"] [data-answer-id="${id}"]`).click();
-  const next3 = () => q3('[data-mwp="next"]').click();
-  pick3('project_type', 'new-site'); next3();
-  pick3('website_size', 'small'); next3();
-  pick3('brand_state', 'logo-only'); next3();
-  pick3('content_state', 'everything'); next3();
-  pick3('visual_assets', 'pro'); next3();
-  pick3('features', 'blog');
-  q3('[data-mwp="cta-see"]').click();
-  const fb = [...R3.querySelectorAll('[data-mwp="reco"]')][4].textContent;
-  assert.ok(fb.includes('firm ideas'), 'blog only: picked route');
-  assert.ok(!fb.includes('off-the-shelf') && !fb.includes('Off-the-shelf'), 'blog only: no off-the-shelf note');
-}
 
 // Tablet/mobile sticky bar (bar.js): a mirror of figure, step and Next
 {
@@ -189,5 +113,23 @@ assert.equal(R.querySelectorAll('[data-mwp="tip"]').length, 4, 'tips still there
   assert.ok(q4('[data-mwp="graph-col"]').classList.contains('is-open'), 'figure opens the breakdown sheet');
   q4('[data-mwp="bar-est"]').click();
   assert.ok(!q4('[data-mwp="graph-col"]').classList.contains('is-open'), 'figure closes it again');
+}
+// Bar on the last stage: "Get in touch" opens the sheet
+{
+  const { window: w5 } = new JSDOM(`<!doctype html><body>${readFileSync('test/fixture.html', 'utf8')}</body>`, { runScripts: 'outside-only' });
+  w5.matchMedia = () => ({ matches: true });
+  w5.HTMLElement.prototype.scrollIntoView = function () {};
+  w5.scrollTo = function () {};
+  w5.eval(readFileSync(process.argv[2] || 'dist/mwp-estimate.js', 'utf8'));
+  if (w5.document.readyState === 'loading') await new Promise((r) => w5.document.addEventListener('DOMContentLoaded', r));
+  const R5 = w5.document.getElementById('mwp-adv');
+  const q5 = (s) => R5.querySelector(s);
+  const t5 = () => new Promise((r) => setTimeout(r, 0));
+  const go = async (st, id) => { q5(`[data-stage="${st}"] [data-answer-id="${id}"]`).click(); q5('[data-mwp="next"]').click(); await t5(); };
+  await go('project_type', 'new-site'); await go('website_size', 'small'); await go('brand_state', 'logo-only'); await go('content_state', 'some'); await go('visual_assets', 'some-imagery');
+  await t5();
+  assert.equal(q5('[data-mwp="bar-next"]').textContent, 'Get in touch', 'bar button reads Get in touch on the last stage');
+  q5('[data-mwp="bar-next"]').click();
+  assert.ok(q5('[data-mwp="graph-col"]').classList.contains('is-open'), 'Get in touch opens the sheet');
 }
 console.log('smoke: all checks passed');

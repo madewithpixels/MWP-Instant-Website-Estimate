@@ -1,7 +1,7 @@
-/*! MWP Instant Website Estimate v3.3.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.0.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
- * Stage/result visibility is engine-driven (inline display), so every stage
- * and the result panel stay visible in the Webflow Designer canvas.
+ * Stage visibility is engine-driven (inline display), so every stage
+ * and the contact form stay visible in the Webflow Designer canvas.
  * Visual styling lives on Webflow classes (IWA *, MWP *); this file only
  * covers states and elements the Style panel can't express.
  */
@@ -32,13 +32,6 @@
 #mwp-adv [data-fill='content'] { background: var(--coral); }
 #mwp-adv [data-fill='assets'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
 #mwp-adv [data-fill='func'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
-
-#mwp-adv [data-mwp='result-type'] { color: #fff; }
-#mwp-adv [data-mwp='result-type'][data-type='standard'] { background: var(--teal); }
-#mwp-adv [data-mwp='result-type'][data-type='brand-led'] { background: var(--raspberry); }
-#mwp-adv [data-mwp='result-type'][data-type='content-led'] { background: var(--coral); }
-#mwp-adv [data-mwp='result-type'][data-type='asset-led'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
-#mwp-adv [data-mwp='result-type'][data-type='complex'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
 
 #mwp-adv [data-fill].is-preview {
   opacity: 0.55;
@@ -76,36 +69,11 @@
   opacity: 0.5;
 }
 #mwp-adv [data-f] { display: none; }
-#mwp-adv [data-mwp='send'][hidden] { display: none; }
-
-/* Star rating */
-#mwp-adv [data-mwp='rating'] { margin-top: 2px; }
-#mwp-adv [data-mwp='rate-label'] {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-#mwp-adv [data-mwp='stars'] {
-  display: flex;
-  gap: 4px;
-}
-#mwp-adv [data-rate] {
-  font-size: 1.5rem;
-  line-height: 1;
-  color: #d0d5da;
-  cursor: pointer;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-#mwp-adv [data-rate].is-on { color: #f5b301; }
-#mwp-adv input[data-mwp='rating-value'] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   #mwp-adv [data-fill] { transition: none; }
 }
 
-/* Result screen: the Website block. Webflow styles the other four (is-brand, is-content, is-assets, is-complex). */
-#mwp-adv .mwp-reco.is-website { border-left: 5px solid var(--teal); }
 
 /* MWP Estimate — estimate breakdown sheet (991px and below).
  *
@@ -118,8 +86,7 @@
  *   - sheet look ................ "MWP Graph Col" (combo on "IWA Panel")
  *   - total row ................. "IWA Est"
  *   - heading + sub ............. "MWP Graph Heading" / "MWP Graph Sub"
- * Only what depends on .is-open (set by bar.js / dock.js) or on the
- * .mwp-result-active / .mwp-book-active classes the engine sets lives here,
+ * Only what depends on .is-open (set by bar.js / dock.js) lives here,
  * because Webflow has no UI for parent-state selectors.
  */
 @media screen and (max-width: 991px) {
@@ -151,9 +118,7 @@
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }
   #mwp-adv [data-mwp='graph-col'] [data-mwp='dock-toggle'] { display: none; }
 
-  /* Assessment and booking screens show the figures in the left panel */
-  #mwp-adv.mwp-result-active [data-mwp='graph-col'],
-  #mwp-adv.mwp-book-active [data-mwp='graph-col'] { display: none !important; }
+}
 }
 
 /* MWP Estimate — extra Next buttons beside each question.
@@ -258,26 +223,12 @@
   #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; min-height: 48px; white-space: nowrap; text-align: center; }
   #mwp-adv [data-mwp='bar-next'][aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
 
-  /* Assessment and booking screens: only the remaining button */
-  #mwp-adv.mwp-result-active [data-mwp='bar-back'],
-  #mwp-adv.mwp-result-active [data-mwp='bar-est'],
-  #mwp-adv.mwp-result-active [data-mwp='bar-pips'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-back'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-est'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-pips'] { display: none; }
-  #mwp-adv.mwp-result-active [data-mwp='bar'],
-  #mwp-adv.mwp-book-active [data-mwp='bar'] { grid-template-columns: 1fr; }
-
   /* Where the bar's pieces used to be */
   #mwp-adv [data-mwp='nav'],
   #mwp-adv [data-mwp='next'],
   #mwp-adv [data-mwp='next-top'],
-  #mwp-adv [data-mwp='progress-wrap'],
-  #mwp-adv [data-mwp='sum-cta'] { display: none !important; }
+  #mwp-adv [data-mwp='progress-wrap'] { display: none !important; }
 
   /* Clearance so the question panel ends above the bar */
-  #mwp-adv [data-mwp='q-col'],
-  #mwp-adv.mwp-cta-active [data-mwp='q-col'],
-  #mwp-adv.mwp-result-active [data-mwp='q-col'],
-  #mwp-adv.mwp-book-active [data-mwp='q-col'] { margin-bottom: 96px; }
+  #mwp-adv [data-mwp='q-col'] { margin-bottom: 96px; }
 }

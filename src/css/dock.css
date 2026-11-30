@@ -9,8 +9,7 @@
  *   - sheet look ................ "MWP Graph Col" (combo on "IWA Panel")
  *   - total row ................. "IWA Est"
  *   - heading + sub ............. "MWP Graph Heading" / "MWP Graph Sub"
- * Only what depends on .is-open (set by bar.js / dock.js) or on the
- * .mwp-result-active / .mwp-book-active classes the engine sets lives here,
+ * Only what depends on .is-open (set by bar.js / dock.js) lives here,
  * because Webflow has no UI for parent-state selectors.
  */
 @media screen and (max-width: 991px) {
@@ -42,7 +41,5 @@
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }
   #mwp-adv [data-mwp='graph-col'] [data-mwp='dock-toggle'] { display: none; }
 
-  /* Assessment and booking screens show the figures in the left panel */
-  #mwp-adv.mwp-result-active [data-mwp='graph-col'],
-  #mwp-adv.mwp-book-active [data-mwp='graph-col'] { display: none !important; }
+}
 }

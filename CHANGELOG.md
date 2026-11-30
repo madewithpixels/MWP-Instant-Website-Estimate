@@ -1,5 +1,28 @@
 # Changelog
 
+## v4.0.0 — 30 November 2026
+
+The assessment screen is gone. The tool now ends in the estimate box itself: the running price is the headline and a contact form sits under it.
+
+**Webflow changes needed with this release (markup contract changed):**
+- Price (`IWA Est`) sits directly under the "What's shaping your estimate" heading and is larger (`IWA Est Figure`).
+- The estimate box ends with a contact group tagged `data-mwp="contact"`: the Name / Email / Comment form (with hidden `data-f` fields and the Instant Advice Button as the submit) and a phone / email row. Hidden until the last stage.
+- Remove the assessment panel, booking panel, `sum-cta` with its two buttons, tips, and star rating from the page. The engine no longer looks for them.
+
+### Removed
+- Result screen, booking panel and the "See assessment" / "Book a consultation" buttons (`result`, `book-panel`, `sum-cta`, `cta-see`, `cta-book`, `shaping`, `recos`, `drivers`, `big-est`).
+- `tips.js` and `rating.js`, the email-the-assessment flow (`cta-send`, `send`, `send-go`), and the `mwp-result-active` / `mwp-book-active` classes.
+- Prefs: `links`, `bookLabel`, `resultTypePriority`, `driverCopy`, `summary`, `blocks`, `improvementNote`, `finalGraph`, the "Your results" stage label.
+- Hidden fields `result_type` and `recommendation`.
+
+### Added
+- From the last stage, `[data-mwp="contact"]` elements are shown and the form's hidden fields are kept in sync on every stage change and answer.
+- The tricolour Instant Advice Button (or any `[data-mwp="submit"]`) validates and submits the form via `requestSubmit()`.
+- The mobile bar button reads "Get in touch" on the last stage and opens the sheet containing the form.
+
+### Changed
+- Graph heading is now "What's shaping your estimate" throughout.
+
 ## v3.3.0 — 30 November 2026
 
 **Webflow change needed with this release:** the "Get started" launcher is gone, because the whole widget now sits higher up the page. Set the Webflow class `IWA Progress Wrapper` to `position: relative` (left, right and bottom auto), so the step bar sits in the flow at the top of the widget instead of fixed at the bottom of the screen.

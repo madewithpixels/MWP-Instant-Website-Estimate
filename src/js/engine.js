@@ -1,6 +1,6 @@
 /* MWP Assessment — engine.
  * Reads the stage/option markup inside #mwp-adv, tracks answers, computes the
- * estimate, paints the live graph and renders the result panel.
+ * estimate, paints the live graph and, from the last question on, reveals the contact form.
  * Settings come from window.MWP_PREFS (see prefs.js).
  */
 (function () {
@@ -141,16 +141,6 @@
       tMax += cat[k][1];
     });
     return { cat: cat, totalMin: tMin, totalMax: tMax, roundedMin: roundMin(tMin), roundedMax: roundMax(tMax), tags: tags, consult: consult, started: !!s.project_type };
-  }
-  function resultType(s, r) {
-    var f = {};
-    f.complex = r.consult || ((s.features || []).indexOf('ecom') > -1 && (s.features || []).length > 3);
-    f['brand-led'] = s.brand_state === 'brand-help';
-    f['content-led'] = s.content_state === 'some' || s.content_state === 'help';
-    f['asset-led'] = s.visual_assets === 'little';
-    f.standard = true;
-    for (var i = 0; i < P.resultTypePriority.length; i++) if (f[P.resultTypePriority[i]]) return P.resultTypePriority[i];
-    return 'standard';
   }
   function autoScale() {
     var sc = {};
@@ -315,48 +305,47 @@
     navEl = $('[data-mwp="nav"]');
   var psteps = $$('[data-mwp="pstep"]'),
     progEl = $('[data-mwp="progress"]');
-  /* End of the journey. From the last stage on, the summary box (graph column)
-     shows [data-mwp="sum-cta"]: "See assessment" loads the result panel and
-     "Book a consultation" loads the booking panel, both in the left column. */
-  var sumCta = $('[data-mwp="sum-cta"]'),
-    ctaSee = $('[data-mwp="cta-see"]'),
-    ctaBook = $('[data-mwp="cta-book"]'),
-    resultEl = $('[data-mwp="result"]'),
-    bookPanel = $('[data-mwp="book-panel"]');
-  var view = 'stage';
+  /* End of the journey. From the last question on, every [data-mwp="contact"] element
+     (the in-box form, the phone / email row) is shown under the running total. The
+     form's own submit goes through [data-mwp="submit"] (or the Instant Advice Button). */
+  var contactEls = $$('[data-mwp="contact"]'),
+    form = $('form', contactEls[0] || root) || $('form');
+  var submitBtn = $('[data-mwp="submit"]') || (form && $('.instant-quote-btn', form));
+  var dockEl = $('[data-mwp="graph-col"]');
   function show(el, on) {
     if (!el) return;
     el.style.display = on ? '' : 'none';
   }
-  function setView(v) {
-    view = v;
-    var last = v === 'stage' && stageIndex === LAST,
-      cta = last || v !== 'stage';
-    root.classList.toggle('mwp-result-active', v === 'result');
-    root.classList.toggle('mwp-book-active', v === 'book');
-    root.classList.toggle('mwp-cta-active', cta);
-    show(sumCta, cta);
-    show(ctaSee, last || v === 'book');
-    show(ctaBook, last || v === 'result');
-    [
-      [resultEl, 'result'],
-      [bookPanel, 'book'],
-    ].forEach(function (x) {
-      if (!x[0]) return;
-      x[0].setAttribute('data-active', v === x[1] ? 'true' : 'false');
-      show(x[0], v === x[1]);
+  function setContact(on) {
+    root.classList.toggle('mwp-cta-active', on);
+    contactEls.forEach(function (el) {
+      if (on) el.removeAttribute('hidden');
+      show(el, on);
     });
   }
-  function announce(v) {
-    var ev;
+  /* "Get in touch": open the sheet on small screens and focus the first field. */
+  function getInTouch() {
+    if (dockEl && window.matchMedia && window.matchMedia('(max-width: 991px)').matches) dockEl.classList.add('is-open');
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+    var i = form && (form.querySelector('[data-mwp="book-first"]') || form.querySelector('input:not([type=hidden]),textarea'));
+    if (!i) return;
     try {
-      ev = new CustomEvent('mwp:view', { detail: { view: v } });
+      i.focus({ preventScroll: true });
     } catch (e) {
-      ev = document.createEvent('CustomEvent');
-      ev.initCustomEvent('mwp:view', false, false, { view: v });
+      i.focus();
     }
-    root.dispatchEvent(ev);
   }
+  if (submitBtn && form)
+    submitBtn.addEventListener('click', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      syncForm();
+      if (!form.checkValidity()) {
+        if (form.reportValidity) form.reportValidity();
+        return;
+      }
+      if (form.requestSubmit) form.requestSubmit();
+      else form.submit();
+    });
   /* The last stage moves on through the summary box, so its Next buttons go */
   if (STAGES[LAST])
     $$('[data-mwp="next-top"]', STAGES[LAST].el).forEach(function (b) {
@@ -382,7 +371,7 @@
       s.el.setAttribute('data-active', on ? 'true' : 'false');
       s.el.style.display = on ? '' : 'none';
     });
-    setView('stage');
+    setContact(n === LAST);
     if (navEl) navEl.style.display = 'flex';
     psteps.forEach(function (d, i) {
       d.classList.toggle('is-done', i < n);
@@ -393,6 +382,7 @@
     committed = compute(selUpTo(n));
     paint(committed, false);
     updateChoices(selUpTo(n));
+    syncForm();
     updateNav();
     T('[data-mwp="graph-h"]', P.stageGraph.heading);
     T('[data-mwp="graph-sub"]', P.stageGraph.sub);
@@ -400,7 +390,7 @@
   function next() {
     if (!stageComplete(stageIndex)) return;
     if (stageIndex < LAST) showStage(stageIndex + 1);
-    else showResult();
+    else getInTouch();
   }
   function back() {
     if (stageIndex <= 0) return;
@@ -424,142 +414,8 @@
       if (e && e.preventDefault) e.preventDefault();
       back();
     });
-  function listJoin(a) {
-    return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  }
-  /* One paragraph that sums up the answers: "<project> (<size>), with <brand>, <content> and
-     <images>, plus <features>. <close>". Wording lives in P.summary. */
-  function summaryText(r) {
-    var S = P.summary,
-      pt = sel.project_type,
-      out = S.project[pt] || S.project.fallback,
-      size = pt === 'wider-support' ? '' : S.size[sel.website_size];
-    if (size) out += ' (' + size + ')';
-    var parts = [S.brand[sel.brand_state], S.content[sel.content_state], S.assets[sel.visual_assets]].filter(Boolean);
-    if (parts.length) out += ', with ' + listJoin(parts);
-    var feats = (sel.features || []).map(function (id) {
-      return S.features[id] || optData('features', id).label.toLowerCase();
-    });
-    if (feats.length) out += ', plus ' + listJoin(feats);
-    return out + '. ' + (r.consult ? S.closeBespoke : S.closeStandard);
-  }
-  /* The five "Your …" blocks. Each takes the class of a Webflow combo that already exists
-     (is-brand, is-content, is-assets, is-complex) except Website, which the tool styles itself. */
-  var BLOCK_CLASS = { website: 'is-website', brand: 'is-brand', content: 'is-content', assets: 'is-assets', func: 'is-complex' };
-  function blocks() {
-    var B = P.blocks,
-      web = B.website.p.slice();
-    if (sel.project_type === 'improvement' && P.improvementNote) web.push(P.improvementNote);
-    return [
-      ['website', B.website.h, web],
-      ['brand', B.brand.h, B.brand.p],
-      ['content', B.content.h, B.content[sel.content_state] || B.content.some],
-      ['assets', B.assets.h, B.assets.p],
-      ['func', B.func.h, funcParas()],
-    ];
-  }
-  /* Functionality paragraphs: the picked or none route, plus the off-the-shelf note when any
-     feature that has an off-the-shelf alternative is chosen. */
-  function funcParas() {
-    var B = P.blocks.func,
-      picked = sel.features || [];
-    if (!picked.length) return B.none;
-    var ots = B.offTheShelf,
-      hit = ots
-        ? picked.filter(function (id) {
-            return ots.ids.indexOf(id) > -1;
-          })
-        : [];
-    if (!hit.length) return B.picked;
-    var names = hit.map(function (id) {
-      return P.summary.features[id] || optData('features', id).label.toLowerCase();
-    });
-    return B.picked.concat(ots.text.replace('{features}', listJoin(names)));
-  }
-  /* v = 'result' (See assessment) or 'book' (Book a consultation). Both fill the
-     result panel, so switching between them later needs no recompute. */
-  function showResult(v) {
-    v = v === 'book' ? 'book' : 'result';
-    var r = compute(sel),
-      type = resultType(sel, r);
-    STAGES.forEach(function (s) {
-      s.el.setAttribute('data-active', 'false');
-      s.el.style.display = 'none';
-    });
-    if (navEl) navEl.style.display = 'none';
-    setView(v);
-    psteps.forEach(function (d, i) {
-      d.classList.toggle('is-done', i < STAGES.length);
-      d.classList.toggle('is-current', i === STAGES.length);
-    });
-    if (progEl) progEl.setAttribute('aria-valuenow', STAGES.length + 1);
-    T('[data-mwp="stage-label"]', v === 'book' ? P.bookLabel || 'Book a consultation' : P.stageLabels[STAGES.length]);
-    T('[data-mwp="shaping"]', summaryText(r));
-    T('[data-mwp="big-est"]', range(r.roundedMin, r.roundedMax) + (r.consult ? ' + bespoke functionality to be scoped' : ''));
-    committed = r;
-    paint(r, false);
-    updateChoices(sel);
-    T('[data-mwp="graph-h"]', P.finalGraph.heading);
-    T('[data-mwp="graph-sub"]', P.finalGraph.sub);
-    var dEl = $('[data-mwp="drivers"]');
-    if (dEl) {
-      dEl.innerHTML = '';
-      P.categories.forEach(function (c) {
-        if (r.cat[c.key][1] <= 0) return;
-        var div = document.createElement('div');
-        div.setAttribute('data-mwp', 'driver');
-        div.className = 'mwp-driver';
-        div.innerHTML = '<strong class="mwp-driver-h"><span data-dot="' + c.key + '"></span> ' + c.label + ' — ' + range(r.cat[c.key][0], r.cat[c.key][1]) + '</strong><div class="mwp-driver-p">' + P.driverCopy[c.key] + '</div>';
-        dEl.appendChild(div);
-      });
-    }
-    var rc = $('[data-mwp="recos"]');
-    if (rc) {
-      rc.innerHTML = '';
-      blocks().forEach(function (b) {
-        var box = document.createElement('div');
-        box.setAttribute('data-mwp', 'reco');
-        box.className = 'mwp-reco ' + BLOCK_CLASS[b[0]];
-        box.innerHTML = '<h4 class="mwp-reco-h">' + b[1] + '</h4>' + b[2].map(function (t) {
-          return '<p class="mwp-reco-p">' + t + '</p>';
-        }).join('');
-        rc.appendChild(box);
-      });
-    }
-    syncForm(type, r);
-    if (v === 'book') focusBook();
-    announce(v);
-  }
-  /* Focus the booking form's first field, except on touch screens where it
-     would pop the keyboard up over the panel. */
-  function focusBook() {
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-    var f = $('[data-mwp="book"]'),
-      i = f && (f.querySelector('[data-mwp="book-first"]') || f.querySelector('input,textarea'));
-    if (!i) return;
-    try {
-      i.focus({ preventScroll: true });
-    } catch (e) {
-      i.focus();
-    }
-  }
-  if (ctaSee)
-    ctaSee.addEventListener('click', function (e) {
-      if (e && e.preventDefault) e.preventDefault();
-      showResult('result');
-    });
-  if (ctaBook) {
-    ctaBook.setAttribute('href', P.links.bookingUrl);
-    ctaBook.addEventListener('click', function (e) {
-      if (e && e.preventDefault) e.preventDefault();
-      showResult('book');
-    });
-  }
-  var bookForm = $('[data-mwp="book"]');
-  if (bookForm) bookForm.hidden = false;
-  function syncForm(type, r) {
-    r = r || compute(sel);
-    type = type || resultType(sel, r);
+  function syncForm() {
+    var r = compute(sel);
     var set = function (k, v) {
       var el = $('[data-f="' + k + '"]');
       if (el) el.value = v;
@@ -572,47 +428,10 @@
     set('features', (sel.features || []).join(', '));
     set('estimate_min', r.roundedMin);
     set('estimate_max', r.roundedMax);
-    set('result_type', type);
     set('complexity_tags', r.tags.join(', '));
-    var sum = $('[data-mwp="shaping"]');
-    set('recommendation', sum ? sum.textContent : '');
   }
-  var ctaSend = $('[data-mwp="cta-send"]');
-  if (ctaSend)
-    ctaSend.addEventListener('click', function (e) {
-      if (e && e.preventDefault) e.preventDefault();
-      var s = $('[data-mwp="send"]');
-      if (!s) return;
-      s.hidden = !s.hidden;
-      if (!s.hidden) {
-        var em = $('[data-mwp="email"]');
-        if (em) em.focus();
-      }
-    });
-  var sendGo = $('[data-mwp="send-go"]');
-  if (sendGo)
-    sendGo.addEventListener('click', function () {
-      var emel = $('[data-mwp="email"]');
-      var em = ((emel && emel.value) || '').trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) {
-        if (emel) emel.focus();
-        return;
-      }
-      syncForm();
-      var f = $('[data-f="email"]');
-      if (f) f.value = em;
-      var sd = $('[data-mwp="send"]');
-      if (sd) sd.hidden = true;
-      var ok = $('[data-mwp="send-ok"]');
-      if (ok) {
-        ok.hidden = false;
-        ok.textContent = 'Thanks — we’ll email your assessment to ' + em + '.';
-      }
-    });
   refreshOptStates();
   paint(committed, false);
   updateChoices(sel);
-  var _sf = $('[data-mwp="send"]');
-  if (_sf) _sf.hidden = true;
   showStage(0);
 })();

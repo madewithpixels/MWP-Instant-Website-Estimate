@@ -3,7 +3,7 @@
  * Tapping the total ([data-mwp="est"]) inside the open sheet closes it; the
  * bar's figure opens it. Both toggle .is-open (bars shown). Also mirrors category
  * values into the compact [data-short] tiles. The engine flags #mwp-adv with
- * .mwp-cta-active / .mwp-result-active / .mwp-book-active; dock.css uses them.
+ * .mwp-cta-active from the last question on.
  */
 (function () {
   'use strict';

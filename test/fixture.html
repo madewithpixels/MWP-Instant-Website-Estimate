@@ -42,23 +42,6 @@
       <a data-answer-id="ai" data-label="AI functionality" data-complexity="consultation" data-result-tags="consultation"></a>
     </div>
     <div data-mwp="nav"><a data-mwp="back"></a><a data-mwp="next"></a></div>
-    <div data-mwp="result" data-active="false">
-      <p data-mwp="shaping"></p>
-      <div data-mwp="invest">
-        <div data-mwp="tips"><p data-mwp="tips-h">Keeping costs towards the lower end</p><div data-mwp="tips-list"></div></div>
-      </div>
-      <div data-mwp="recos"></div>
-      <a data-mwp="cta-send" href="#">Get this assessment by email</a>
-      <form data-mwp="send" hidden>
-        <input data-f="project_type"><input data-f="brand_state"><input data-f="website_size"><input data-f="content_state">
-        <input data-f="visual_assets"><input data-f="features"><input data-f="estimate_min"><input data-f="estimate_max">
-        <input data-f="result_type"><input data-f="complexity_tags"><input data-f="recommendation">
-      </form>
-    </div>
-    <div data-mwp="book-panel" data-active="false">
-      <a href="tel:" data-mwp="book-tel"></a><a href="mailto:" data-mwp="book-email"></a>
-      <form data-mwp="book" hidden><input data-mwp="book-first"></form>
-    </div>
   </div>
   <div data-mwp="graph-col">
     <h3 data-mwp="graph-h"></h3><p data-mwp="graph-sub"></p>
@@ -72,6 +55,14 @@
     <div data-mwp="dock-tiles"><span data-short="website"></span><span data-short="func"></span></div>
     <div data-mwp="est"><div data-mwp="preview-flag" hidden></div><div data-mwp="est-figure"></div><p data-mwp="est-caveat">Final price depends on scope and design revisions.</p><div data-mwp="est-note"></div>
       <div data-mwp="dock-toggle"><span data-mwp="dock-hint"></span><span data-mwp="dock-chev"></span></div></div>
-    <div data-mwp="sum-cta"><a href="#" data-mwp="cta-book">Book a consultation</a><a href="#" data-mwp="cta-see">See assessment</a></div>
+    <div data-mwp="contact" hidden>
+      <form id="cf"><h3 data-mwp="contact-h">Book a free chat</h3>
+        <input data-mwp="book-first" name="Name" required><input name="email" type="email" required>
+        <input type="hidden" data-f="project_type"><input type="hidden" data-f="brand_state"><input type="hidden" data-f="website_size"><input type="hidden" data-f="content_state">
+        <input type="hidden" data-f="visual_assets"><input type="hidden" data-f="features"><input type="hidden" data-f="estimate_min"><input type="hidden" data-f="estimate_max"><input type="hidden" data-f="complexity_tags">
+        <a href="#" class="instant-quote-btn" data-mwp="submit">Book a free chat</a>
+      </form>
+    </div>
+    <div data-mwp="contact"><a href="tel:+447515392390">07515 392390</a><a href="mailto:michael@madewithpixels.co.uk">Email</a></div>
   </div>
 </section>

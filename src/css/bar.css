@@ -84,26 +84,12 @@
   #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; min-height: 48px; white-space: nowrap; text-align: center; }
   #mwp-adv [data-mwp='bar-next'][aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
 
-  /* Assessment and booking screens: only the remaining button */
-  #mwp-adv.mwp-result-active [data-mwp='bar-back'],
-  #mwp-adv.mwp-result-active [data-mwp='bar-est'],
-  #mwp-adv.mwp-result-active [data-mwp='bar-pips'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-back'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-est'],
-  #mwp-adv.mwp-book-active [data-mwp='bar-pips'] { display: none; }
-  #mwp-adv.mwp-result-active [data-mwp='bar'],
-  #mwp-adv.mwp-book-active [data-mwp='bar'] { grid-template-columns: 1fr; }
-
   /* Where the bar's pieces used to be */
   #mwp-adv [data-mwp='nav'],
   #mwp-adv [data-mwp='next'],
   #mwp-adv [data-mwp='next-top'],
-  #mwp-adv [data-mwp='progress-wrap'],
-  #mwp-adv [data-mwp='sum-cta'] { display: none !important; }
+  #mwp-adv [data-mwp='progress-wrap'] { display: none !important; }
 
   /* Clearance so the question panel ends above the bar */
-  #mwp-adv [data-mwp='q-col'],
-  #mwp-adv.mwp-cta-active [data-mwp='q-col'],
-  #mwp-adv.mwp-result-active [data-mwp='q-col'],
-  #mwp-adv.mwp-book-active [data-mwp='q-col'] { margin-bottom: 96px; }
+  #mwp-adv [data-mwp='q-col'] { margin-bottom: 96px; }
 }

@@ -85,19 +85,7 @@ Content cost depends on site size. It's only counted once a size is chosen.
 | `ai` | not priced | `data-complexity="consultation"` |
 | `bespoke` | not priced | `data-complexity="consultation"` |
 
-Any `consultation` option sets the **bespoke** flag. The running estimate note and the summary paragraph's closing sentence then mention it, and the result type becomes `complex`.
-
-## Result type
-
-Not shown to the visitor since v3.0.0, but still written to the hidden `result_type` field. The first matching type in `resultTypePriority` wins:
-
-| Type | When |
-| --- | --- |
-| `complex` | bespoke flag, **or** ecommerce plus more than 3 features selected |
-| `brand-led` | brand = `brand-help` |
-| `content-led` | content = `some` or `help` |
-| `asset-led` | assets = `little` |
-| `standard` | otherwise |
+Any `consultation` option sets the **bespoke** flag. The running estimate note then mentions it.
 
 ## Worked example
 
