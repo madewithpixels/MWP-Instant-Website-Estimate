@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.0.2 — 30 November 2026
+
+Contact box polish. The Book a free chat button now stretches to the full width (its inner wrapper too), and its label is one line with a clamped, width-scaled font size so it never wraps. The phone and email links get off-white icons (CSS masks on `book-tel` / `book-email`; colour is `--offwhite`, falling back to #ece9e2).
+
 ## v4.0.1 — 30 November 2026
 
 Fix: the tricolour submit button sat on top of the phone and email links, because the Instant Advice Button component is absolutely positioned. Inside `#mwp-adv form` it now flows with the fields at full width. Webflow: `IWA CTA Row` is now a full-width column, so the phone and email links stack under the button.
