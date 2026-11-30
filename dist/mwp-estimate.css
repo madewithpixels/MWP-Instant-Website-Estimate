@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.0.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.0.3 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -82,9 +82,14 @@
   position: relative;
   bottom: auto;
   box-sizing: border-box;
-  width: 100%;
   margin-top: 12px;
+  /* The Webflow form is a 3-column grid; span all of it. (span 3, not 1 / -1, which stays in one column.) */
+  grid-column: span 3;
+  justify-self: stretch;
+  width: auto;
 }
+#mwp-adv form [data-mwp='contact-h'] { grid-column: span 3; }
+#mwp-adv form .instant-quote-btn .grad-arrow-wrapper { flex: none; width: 76px; }
 
 /* The button's visible box is its inner wrapper, so that has to stretch too. The label keeps
    to one line and its size scales with the width of the screen (clamped) so it never wraps. */

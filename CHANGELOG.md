@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.0.3 — 30 November 2026
+
+Fix (found by inspecting the live page): the Webflow form is a 3-column grid, so the button's `width: 100%` only filled its one column. It now spans all three columns (`grid-column: span 3`), as does the form heading, and the arrow block keeps its 76px width so it doesn't stretch with the button.
+
 ## v4.0.2 — 30 November 2026
 
 Contact box polish. The Book a free chat button now stretches to the full width (its inner wrapper too), and its label is one line with a clamped, width-scaled font size so it never wraps. The phone and email links get off-white icons (CSS masks on `book-tel` / `book-email`; colour is `--offwhite`, falling back to #ece9e2).
