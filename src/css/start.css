@@ -8,11 +8,6 @@
 /* Room for the floating navbar when "Get started" scrolls the widget into view */
 #mwp-adv { scroll-margin-top: 6rem; }
 
-/* Colour/border fade between the two states (start.js animates position and pips) */
-#mwp-adv [data-mwp='progress-wrap'] {
-  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
-}
-
 /* Before starting: the wrapper is a solid raspberry "Get started" button.
    Progress pips hidden; label centred, larger and bolder. */
 #mwp-adv:not(.mwp-started) [data-mwp='progress'] { display: none; }

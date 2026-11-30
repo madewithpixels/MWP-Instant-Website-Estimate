@@ -9,11 +9,9 @@
  * It also starts without scrolling if the visitor scrolls down to the widget
  * or clicks an answer, so the fixed bar never sits over the questions.
  *
- * The change is animated: when started by scrolling, the button glides from
- * the bottom of the screen into its slot (FLIP) while its colour fades to the
- * panel style, the label cross-fades and the progress pips grow in from the
- * left one after another. A placeholder padding on #mwp-adv reserves the
- * slot's height before starting, so nothing below jumps when it lands.
+ * The change is instant (no morph animation). A placeholder padding on
+ * #mwp-adv reserves the slot's height before starting, so nothing below jumps
+ * when the wrapper drops into place.
  */
 (function () {
   'use strict';
@@ -49,16 +47,6 @@
   reserve();
   window.addEventListener('resize', reserve);
 
-  /* Progress pips grow in from the left, one after another; label fades in */
-  function emerge() {
-    if (!wrap.animate || reduceMotion()) return;
-    var ease = 'cubic-bezier(.2,.8,.2,1)';
-    if (label) label.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
-    [].forEach.call(wrap.querySelectorAll('[data-mwp="pstep"]'), function (p, i) {
-      p.animate([{ transform: 'scaleX(0)', transformOrigin: 'left center', opacity: 0 }, { transform: 'scaleX(1)', transformOrigin: 'left center', opacity: 1 }], { duration: 450, delay: 150 + i * 70, easing: ease, fill: 'backwards' });
-    });
-  }
-
   wrap.setAttribute('role', 'button');
   wrap.setAttribute('tabindex', '0');
   wrap.setAttribute('aria-controls', 'mwp-adv');
@@ -67,7 +55,6 @@
   function start(scroll) {
     if (started) return;
     started = true;
-    var first = wrap.getBoundingClientRect();
     window.removeEventListener('resize', reserve);
     root.style.paddingTop = '';
     root.classList.add('mwp-started');
@@ -75,21 +62,6 @@
     wrap.removeAttribute('tabindex');
     if (label) label.textContent = stepText;
     if (io) io.disconnect();
-    if (wrap.animate && !reduceMotion()) {
-      if (scroll) {
-        /* Page is about to scroll: rise gently into place */
-        wrap.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      } else {
-        /* FLIP: start where the fixed button was, glide into the slot */
-        var last = wrap.getBoundingClientRect();
-        var dx = first.left - last.left,
-          dy = first.top - last.top;
-        if (Math.abs(dx) + Math.abs(dy) > 1) {
-          wrap.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        }
-      }
-      emerge();
-    }
     if (scroll) scrollToWidget();
   }
 

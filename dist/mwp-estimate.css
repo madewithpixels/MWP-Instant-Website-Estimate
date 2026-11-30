@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v3.2.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v3.2.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage/result visibility is engine-driven (inline display), so every stage
  * and the result panel stay visible in the Webflow Designer canvas.
@@ -165,11 +165,6 @@
 
 /* Room for the floating navbar when "Get started" scrolls the widget into view */
 #mwp-adv { scroll-margin-top: 6rem; }
-
-/* Colour/border fade between the two states (start.js animates position and pips) */
-#mwp-adv [data-mwp='progress-wrap'] {
-  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
-}
 
 /* Before starting: the wrapper is a solid raspberry "Get started" button.
    Progress pips hidden; label centred, larger and bolder. */

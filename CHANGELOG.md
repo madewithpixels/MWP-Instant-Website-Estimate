@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.2.2 — 30 November 2026
+
+No markup change. Removed the "Get started" to steps-box morph: starting now swaps instantly (no glide from the bottom, no rise-in, no colour fade, no pips growing in). The scroll to the widget, the reserved slot height and the start triggers (click, scroll to the widget, answering) are unchanged.
+
 ## v3.2.1 — 19 November 2026
 
 ### Changed — tablet and mobile bar layout (991px and below)
