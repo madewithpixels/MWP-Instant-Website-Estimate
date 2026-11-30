@@ -20,15 +20,9 @@ const next = () => q('[data-mwp="next"]').click();
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 const label = () => q('[data-mwp="stage-label"]').textContent;
-const wrap = q('[data-mwp="progress-wrap"]');
-assert.equal(label(), 'Get started', 'launcher label before starting');
-assert.equal(wrap.getAttribute('role'), 'button');
-wrap.click();
-assert.ok(R.classList.contains('mwp-started'), 'launcher click starts');
-assert.equal(label(), 'Step 1 of 6 — Your project', 'step label restored');
+assert.equal(label(), 'Step 1 of 6 — Your project', 'step label on load');
 assert.equal(q('[data-mwp="graph-h"]').textContent, 'Your estimate so far', 'side panel heading during questions');
 assert.equal(q('[data-mwp="graph-sub"]').textContent, 'Answer the questions, the price updates as you go', 'side panel sub-heading during questions');
-assert.equal(wrap.getAttribute('role'), null);
 assert.equal(fig(), '£0', 'starts at £0');
 const top1 = q('[data-stage="project_type"] [data-mwp="next-top"]');
 await tick();
@@ -169,7 +163,6 @@ assert.equal(R.querySelectorAll('[data-mwp="tip"]').length, 4, 'tips still there
   const t4 = () => new Promise((r) => setTimeout(r, 0));
   assert.ok(q4('[data-mwp="bar"]'), 'bar is built');
   assert.equal(R4.querySelectorAll('[data-mwp="bar-pip"]').length, 6, 'six pips');
-  q4('[data-mwp="progress-wrap"]').click();
   await t4();
   assert.equal(q4('[data-mwp="bar-pips"]').getAttribute('aria-valuetext'), 'Step 1 of 6', 'bar shows the step');
   assert.equal(q4('[data-mwp="bar-back"]').getAttribute('aria-disabled'), 'true', 'bar Back disabled on the first stage');

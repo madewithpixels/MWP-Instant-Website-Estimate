@@ -1,6 +1,9 @@
 /* MWP Estimate — extra Next buttons beside each question.
  * Layout is on the Webflow class "IWA Question Row". These rules cover the
  * aria-disabled state (set by next-top.js) and keep the button from wrapping. */
+/* Room for the floating navbar when a stage scrolls the progress bar into view */
+#mwp-adv { scroll-margin-top: 6rem; }
+
 #mwp-adv [data-mwp='next-top'] {
   flex-shrink: 0;
   white-space: nowrap;

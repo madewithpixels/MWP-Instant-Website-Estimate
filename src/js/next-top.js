@@ -73,7 +73,7 @@
     if (Math.abs(to - window.pageYOffset) > 8) smoothTo(to);
   });
 
-  /* Lenis-safe smooth scroll (instant steps; see start.js) */
+  /* Lenis-safe smooth scroll (instant steps) */
   function jump(y) {
     try {
       window.scrollTo({ top: y, behavior: 'instant' });

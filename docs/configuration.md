@@ -26,7 +26,6 @@ Use page overrides for quick tweaks and testing. When a change should stick, upd
 | `behaviour.respectReducedMotion` | `true` | Reserved. Reduced motion is handled in CSS. |
 | `rounding.minDownTo` / `maxUpTo` | `250` / `500` | Rounding for the total range. |
 | `startFigure` | `500` | Figure shown after a stage 1 answer, before a size is chosen. |
-| `startLabel` | `'Get started'` | Text on the fixed progress bar before the visitor starts. |
 | `scrollOnNext` | `'(max-width: 991px), (max-height: 800px)'` | Media query. When it matches (tablet, mobile, short screens), moving to the next stage scrolls the progress bar to the top of the viewport, below the navbar. Set `'none'` to turn it off. |
 | `graphScale` | `null` | `null` = each bar's 100% is that category's highest possible max. Or pass `{ website: 8000, … }`. |
 | `currency.symbol` / `locale` | `'£'` / `'en-GB'` | Money formatting. |

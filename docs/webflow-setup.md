@@ -12,7 +12,6 @@ On `madewithpixels-dev` → **Estimate** page, the tool runs from **eight HTML E
 | `<script id="mwp-adv-rating">`              | `src/js/rating.js`                 |
 | `<script id="mwp-adv-tips">`                | `src/js/tips.js`                   |
 | `<style>` + `<script id="mwp-adv-dock">`    | `src/css/dock.css` + `src/js/dock.js` |
-| `<style>` + `<script id="mwp-adv-start">`   | `src/css/start.css` + `src/js/start.js` |
 | `<style>` + `<script id="mwp-adv-next-top">` | `src/css/next-top.css` + `src/js/next-top.js` |
 
 The site's **Head code** (Site settings → Custom code) also has `.iwa-panel .mwp-result-panel { … }`, which resets the panel styling on the result screen. It's site-wide and unrelated to loading, so leave it where it is. You could move it onto the `MWP Result Panel` class in the Designer later.
@@ -33,7 +32,7 @@ Do it in one go. If the embeds and the CDN bundle are both on the page, the engi
 
 Test on desktop and on a phone-width viewport (under 768px):
 
-- [ ] On load the progress bar is fixed at the bottom and reads "Get started". Clicking it (or Enter/Space) puts it back at the top of the widget and scrolls there. Scrolling down to the questions yourself also starts it, without the jump.
+- [ ] On load the progress bar sits at the top of the widget (not fixed) and reads "Step 1 of 6 — …".
 - [ ] Figure shows **£0** on load, **£500** after any stage 1 answer (and on hover), and a range once a website size is chosen.
 - [ ] Hovering or focusing an option previews the bars with the "preview" flag. Moving away restores the committed state.
 - [ ] On a tablet/phone or a short laptop screen, Next (top or bottom) scrolls the progress bar to the top of the screen. It doesn't scroll on a tall desktop.

@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v3.2.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v3.3.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage/result visibility is engine-driven (inline display), so every stage
  * and the result panel stay visible in the Webflow Designer canvas.
@@ -127,7 +127,7 @@
   #mwp-adv [data-mwp='graph-col'] { display: none; }
 
   /* Open: a sheet resting on the bar */
-  #mwp-adv.mwp-started [data-mwp='graph-col'].is-open {
+  #mwp-adv [data-mwp='graph-col'].is-open {
     display: block;
     position: fixed;
     top: auto;
@@ -156,69 +156,12 @@
   #mwp-adv.mwp-book-active [data-mwp='graph-col'] { display: none !important; }
 }
 
-/* MWP Estimate — "Get started" launcher states.
- *
- * The fixed-at-bottom look lives on the Webflow class "IWA Progress Wrapper".
- * These rules depend on .mwp-started, which start.js adds to #mwp-adv, so
- * they can't be expressed in the Style panel.
- */
-
-/* Room for the floating navbar when "Get started" scrolls the widget into view */
-#mwp-adv { scroll-margin-top: 6rem; }
-
-/* Before starting: the wrapper is a solid raspberry "Get started" button.
-   Progress pips hidden; label centred, larger and bolder. */
-#mwp-adv:not(.mwp-started) [data-mwp='progress'] { display: none; }
-#mwp-adv:not(.mwp-started) [data-mwp='progress-wrap'] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  background-color: var(--raspberry);
-  border-color: var(--raspberry);
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-#mwp-adv:not(.mwp-started) [data-mwp='progress-wrap'] [data-mwp='stage-label'] {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-#mwp-adv:not(.mwp-started) [data-mwp='progress-wrap'] [data-mwp='stage-label']::after {
-  content: '  →';
-  white-space: pre;
-}
-#mwp-adv:not(.mwp-started) [data-mwp='progress-wrap']:hover {
-  background-color: color-mix(in srgb, var(--raspberry) 85%, #000);
-  border-color: color-mix(in srgb, var(--raspberry) 85%, #000);
-  transform: translateY(-2px);
-}
-#mwp-adv:not(.mwp-started) [data-mwp='progress-wrap']:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  #mwp-adv:not(.mwp-started) [data-mwp='progress-wrap']:hover { transform: none; }
-}
-
-/* After starting: back into the flow at the top of the widget */
-#mwp-adv.mwp-started [data-mwp='progress-wrap'] {
-  position: relative;
-  left: auto;
-  right: auto;
-  bottom: auto;
-}
-
-/* Mobile: keep the estimate dock out of the way until the visitor starts */
-@media screen and (max-width: 767px) {
-  #mwp-adv:not(.mwp-started) [data-mwp='graph-col'] { display: none; }
-}
-
 /* MWP Estimate — extra Next buttons beside each question.
  * Layout is on the Webflow class "IWA Question Row". These rules cover the
  * aria-disabled state (set by next-top.js) and keep the button from wrapping. */
+/* Room for the floating navbar when a stage scrolls the progress bar into view */
+#mwp-adv { scroll-margin-top: 6rem; }
+
 #mwp-adv [data-mwp='next-top'] {
   flex-shrink: 0;
   white-space: nowrap;
@@ -239,7 +182,7 @@
 
 @media screen and (max-width: 991px) {
   /* The bar replaces what it summarises */
-  #mwp-adv.mwp-started [data-mwp='bar'] {
+  #mwp-adv [data-mwp='bar'] {
     position: fixed;
     left: 0;
     right: 0;
@@ -326,10 +269,10 @@
   #mwp-adv.mwp-book-active [data-mwp='bar'] { grid-template-columns: 1fr; }
 
   /* Where the bar's pieces used to be */
-  #mwp-adv.mwp-started [data-mwp='nav'],
-  #mwp-adv.mwp-started [data-mwp='next'],
-  #mwp-adv.mwp-started [data-mwp='next-top'],
-  #mwp-adv.mwp-started [data-mwp='progress-wrap'],
+  #mwp-adv [data-mwp='nav'],
+  #mwp-adv [data-mwp='next'],
+  #mwp-adv [data-mwp='next-top'],
+  #mwp-adv [data-mwp='progress-wrap'],
   #mwp-adv [data-mwp='sum-cta'] { display: none !important; }
 
   /* Clearance so the question panel ends above the bar */

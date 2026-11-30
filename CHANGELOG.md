@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.3.0 — 30 November 2026
+
+**Webflow change needed with this release:** the "Get started" launcher is gone, because the whole widget now sits higher up the page. Set the Webflow class `IWA Progress Wrapper` to `position: relative` (left, right and bottom auto), so the step bar sits in the flow at the top of the widget instead of fixed at the bottom of the screen.
+
+### Removed
+- `start.js` / `start.css`: the fixed "Get started" bar, the scroll-to-widget on start, the reserved slot height, and the `.mwp-started` class. The `startLabel` pref is gone (harmless if a page still sets it).
+- The mobile rule that hid the estimate panel until the visitor started.
+
+### Changed
+- `bar.css` and `dock.css` no longer depend on `.mwp-started`; the tablet/mobile bar and estimate sheet work from the first screen.
+- `#mwp-adv { scroll-margin-top: 6rem }` moved to `next-top.css` (Next still uses it).
+
 ## v3.2.2 — 30 November 2026
 
 No markup change. Removed the "Get started" to steps-box morph: starting now swaps instantly (no glide from the bottom, no rise-in, no colour fade, no pips growing in). The scroll to the widget, the reserved slot height and the start triggers (click, scroll to the widget, answering) are unchanged.

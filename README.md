@@ -31,12 +31,10 @@ src/js/
   tips.js          "How to keep cost and time down" tips on the result screen.
   dock.js          Estimate breakdown sheet behaviour at 991px and below (open/close, compact tiles).
   bar.js           Tablet/mobile sticky bottom bar: Back arrow, estimated investment, Next, step 1–6 strip.
-  start.js         "Get started" launcher: fixed progress bar that drops into place on start.
   next-top.js      Extra Next button beside each question; disabled state for both Next buttons.
 src/css/
   assessment.css   Functional CSS: bar fills, badges, JS-toggled states, rating.
   dock.css         Mobile dock rules that depend on JS-toggled parent classes.
-  start.css        Launcher states (before/after .mwp-started).
   next-top.css     Top Next button: no-wrap and disabled state.
   bar.css          Tablet/mobile bottom bar layout (991px and below).
 dist/              Built files served by jsDelivr (committed on purpose).

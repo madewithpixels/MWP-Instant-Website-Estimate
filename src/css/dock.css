@@ -18,7 +18,7 @@
   #mwp-adv [data-mwp='graph-col'] { display: none; }
 
   /* Open: a sheet resting on the bar */
-  #mwp-adv.mwp-started [data-mwp='graph-col'].is-open {
+  #mwp-adv [data-mwp='graph-col'].is-open {
     display: block;
     position: fixed;
     top: auto;

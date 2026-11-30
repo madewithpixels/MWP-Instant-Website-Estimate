@@ -33,8 +33,8 @@ Webflow class names (`IWA Panel`, `IWA Option`, `mwp-dock-tiles` and so on) are 
 | `data-mwp="q-row"` → `data-mwp="q"` + `data-mwp="next-top"` | Heading row in each stage (class `IWA Question Row`): the question plus an extra Next button lined up with the right edge of the options. `next-top` clicks the main Next and gets the same `aria-disabled` state. Any `next-top` in the last stage is hidden. |
 | `data-mwp="progress"` | Gets `aria-valuenow`. |
 | `data-mwp="pstep"` | One per stage. Gets `.is-done` / `.is-current`. |
-| `data-mwp="stage-label"` | Text is set to "Step n of 6 — …". Shows `startLabel` ("Get started") until the visitor starts. |
-| `data-mwp="progress-wrap"` | Wrapper around the stage label and progress. Before starting it's the fixed "Get started" button (its Webflow class, `IWA Progress Wrapper`, positions it). Starting adds `.mwp-started` to `#mwp-adv`, which puts it back in the flow at the top of the widget and scrolls the widget into view. |
+| `data-mwp="stage-label"` | Text is set to "Step n of 6 — …". |
+| `data-mwp="progress-wrap"` | Wrapper around the stage label and progress. Sits in the flow at the top of the widget (set its Webflow class, `IWA Progress Wrapper`, to `position: relative`, not fixed). Hidden on tablet and mobile, where the bottom bar replaces it. |
 
 ## Tablet and mobile bar (991px and below)
 
@@ -93,4 +93,4 @@ Hidden `<input data-f="…">` fields inside the forms carry the assessment into 
 
 ## Classes the scripts add
 
-`.mwp-started`, `.mwp-cta-active`, `.mwp-result-active`, `.mwp-book-active` (all on `#mwp-adv`), `.is-selected`, `.is-done`, `.is-current`, `.is-preview`, `.is-open`, `.mwp-driver`, `.mwp-driver-h`, `.mwp-driver-p`, `.mwp-reco`, `.mwp-reco-h`, `.mwp-reco-p`, `.iwa-fine-print` (tips). Style the generated ones in Webflow by creating classes with those exact names.
+`.mwp-cta-active`, `.mwp-result-active`, `.mwp-book-active` (all on `#mwp-adv`), `.is-selected`, `.is-done`, `.is-current`, `.is-preview`, `.is-open`, `.mwp-driver`, `.mwp-driver-h`, `.mwp-driver-p`, `.mwp-reco`, `.mwp-reco-h`, `.mwp-reco-p`, `.iwa-fine-print` (tips). Style the generated ones in Webflow by creating classes with those exact names.

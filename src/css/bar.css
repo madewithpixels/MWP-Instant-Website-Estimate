@@ -8,7 +8,7 @@
 
 @media screen and (max-width: 991px) {
   /* The bar replaces what it summarises */
-  #mwp-adv.mwp-started [data-mwp='bar'] {
+  #mwp-adv [data-mwp='bar'] {
     position: fixed;
     left: 0;
     right: 0;
@@ -95,10 +95,10 @@
   #mwp-adv.mwp-book-active [data-mwp='bar'] { grid-template-columns: 1fr; }
 
   /* Where the bar's pieces used to be */
-  #mwp-adv.mwp-started [data-mwp='nav'],
-  #mwp-adv.mwp-started [data-mwp='next'],
-  #mwp-adv.mwp-started [data-mwp='next-top'],
-  #mwp-adv.mwp-started [data-mwp='progress-wrap'],
+  #mwp-adv [data-mwp='nav'],
+  #mwp-adv [data-mwp='next'],
+  #mwp-adv [data-mwp='next-top'],
+  #mwp-adv [data-mwp='progress-wrap'],
   #mwp-adv [data-mwp='sum-cta'] { display: none !important; }
 
   /* Clearance so the question panel ends above the bar */
