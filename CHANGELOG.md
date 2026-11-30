@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.0.1 — 30 November 2026
+
+Fix: the tricolour submit button sat on top of the phone and email links, because the Instant Advice Button component is absolutely positioned. Inside `#mwp-adv form` it now flows with the fields at full width. Webflow: `IWA CTA Row` is now a full-width column, so the phone and email links stack under the button.
+
 ## v4.0.0 — 30 November 2026
 
 The assessment screen is gone. The tool now ends in the estimate box itself: the running price is the headline and a contact form sits under it.

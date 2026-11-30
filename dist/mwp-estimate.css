@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.0.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.0.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -74,6 +74,17 @@
   #mwp-adv [data-fill] { transition: none; }
 }
 
+
+/* The Instant Advice Button component is absolutely positioned by its own class, and an
+   instance can't take a combo class. Inside the contact form it flows with the fields and
+   runs the full width of the box. */
+#mwp-adv form .instant-quote-btn {
+  position: relative;
+  bottom: auto;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 12px;
+}
 
 /* MWP Estimate — estimate breakdown sheet (991px and below).
  *
