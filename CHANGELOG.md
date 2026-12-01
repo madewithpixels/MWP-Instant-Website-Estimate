@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.6.1 — 1 December 2026
+
+Motion numbers move into the Webflow Tuning collection.
+
+- 14 new number variables named "Estimate …" (step slide ms / shift px, option rise ms / px / stagger ms / delay ms / stagger limit, form drop ms / delay / stagger, summary glide ms, odometer roll ms / digit stagger ms / digit height em). The tool reads them as `--_tuning---estimate-…`, with today's values as fallbacks, so nothing changes if a variable is missing.
+- The `--mwp-*` variables on the widget still override them. Easing curves stay in code.
+
 ## v4.6.0 — 1 December 2026
 
 Odometer price.

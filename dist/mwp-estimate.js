@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.6.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.6.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.6.0';
+  window.__MWP_ESTIMATE_LOADED__ = '4.6.1';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -491,12 +491,16 @@
     });
   });
   /* FLIP: after the layout above an element changes, glide it from where it was. */
+  function tuned(name, dflt) {
+    var v = parseFloat(window.getComputedStyle(root).getPropertyValue(name));
+    return isNaN(v) ? dflt : v;
+  }
   function glide(el, y0) {
     if (!el || y0 == null || !el.animate || calm()) return;
     var y1 = el.getBoundingClientRect().top - dockEl.getBoundingClientRect().top;
     var d = y0 - y1;
     if (Math.abs(d) < 2) return;
-    el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+    el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: tuned('--_tuning---estimate-summary-glide-ms', 600), easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
   }
   function setContact(on) {
     root.classList.toggle('mwp-cta-active', on);

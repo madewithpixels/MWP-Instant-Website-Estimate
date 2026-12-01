@@ -87,4 +87,4 @@ Hidden `<input data-f="…">` fields inside the contact form carry the answers i
 
 ## Motion hooks
 
-`motion.css` and `engine.js` set: `data-dir` (`fwd` / `back`) on the widget, `--i` on each `[data-answer-id]`, `est-figure` (and the bar's copy) is written as odometer digits: `data-value` holds the text, `aria-label` too. Nothing is needed in Webflow. Variables on the widget: `--mwp-dur`, `--mwp-ease`, `--mwp-shift`, `--mwp-rise`, and for the price `--mwp-odo-dur`, `--mwp-odo-ease`, `--mwp-odo-h` (digit window height, default 1.15em).
+`motion.css` and `engine.js` set: `data-dir` (`fwd` / `back`) on the widget, `--i` on each `[data-answer-id]`, `est-figure` (and the bar's copy) is written as odometer digits: `data-value` holds the text, `aria-label` too. Nothing is needed in Webflow. Variables on the widget: `--mwp-dur`, `--mwp-ease`, `--mwp-shift`, `--mwp-rise`, (each defaults to a Webflow Tuning variable called "Estimate …", css name `--_tuning---estimate-…`), and for the price `--mwp-odo-dur`, `--mwp-odo-ease`, `--mwp-odo-h` (digit window height, default 1.15em).
