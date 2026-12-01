@@ -26,6 +26,7 @@ Use page overrides for quick tweaks and testing. When a change should stick, upd
 | `rounding.minDownTo` / `maxUpTo` | `250` / `500` | Rounding for the total range. |
 | `startFigure` | `500` | Figure shown after a stage 1 answer, before a size is chosen. |
 | `scrollOnNext` | `'(max-width: 991px), (max-height: 800px)'` | Media query. When it matches (tablet, mobile, short screens), moving to the next stage scrolls the progress bar to the top of the viewport, below the navbar. Set `'none'` to turn it off. |
+| `hideBackOnLast` | `false` | `true` hides the page's Back button on the last stage. The bar's Back (tablet and mobile) still works. |
 | `graphScale` | `null` | `null` = each bar's 100% is that category's highest possible max. Or pass `{ website: 8000, … }`. |
 | `currency.symbol` / `locale` | `'£'` / `'en-GB'` | Money formatting. |
 | `categories` | 5 entries | Keys and labels for the bars and drivers. The keys must stay `website`, `brand`, `content`, `assets`, `func`. |
