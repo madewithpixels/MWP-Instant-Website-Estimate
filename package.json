@@ -1,6 +1,6 @@
 {
   "name": "mwp-instant-website-estimate",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "private": true,
   "description": "MadewithPixels instant website estimate (Q&A assessment) for Webflow — served via jsDelivr.",
   "license": "UNLICENSED",

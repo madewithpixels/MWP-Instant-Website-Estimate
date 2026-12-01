@@ -216,18 +216,13 @@
     var fig = $('[data-mwp="est-figure"]'),
       note = $('[data-mwp="est-note"]');
     if (r.totalMax <= 0) {
-      if (fig) fig.textContent = money(r.started ? START : 0);
+      if (fig) window.__mwpOdo(fig, money(r.started ? START : 0));
       if (note) note.textContent = '';
       return;
     }
     if (fig) {
       var txt = range(r.roundedMin, r.roundedMax);
-      if (fig.textContent !== txt) {
-        fig.textContent = txt;
-        fig.classList.remove('is-tick');
-        void fig.offsetWidth;
-        fig.classList.add('is-tick');
-      }
+      window.__mwpOdo(fig, txt);
     }
     if (note) note.textContent = r.consult ? P.bespokeNote : '';
   }

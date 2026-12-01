@@ -14,7 +14,7 @@ if (window.document.readyState === 'loading') await new Promise((r) => window.do
 
 const R = window.document.getElementById('mwp-adv');
 const q = (s) => R.querySelector(s);
-const fig = () => q('[data-mwp="est-figure"]').textContent;
+const fig = () => q('[data-mwp="est-figure"]').getAttribute('data-value');
 const pick = (stage, id) => q(`[data-stage="${stage}"] [data-answer-id="${id}"]`).click();
 const next = () => q('[data-mwp="next"]').click();
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -34,7 +34,8 @@ top1.click();
 assert.equal(q('[data-stage="project_type"]').getAttribute('data-active'), 'true', 'disabled top Next does nothing');
 pick('project_type', 'redesign');
 assert.equal(fig(), '£500', 'stage 1 answer shows start figure');
-assert.ok(q('[data-mwp="est-figure"]').classList.contains('is-tick'), 'price ticks when it changes');
+assert.equal(q('[data-mwp="est-figure"]').getAttribute('aria-label'), '£500', 'price is readable by assistive tech');
+assert.deepEqual([...q('[data-mwp="est-figure"]').querySelectorAll('[data-odo="digit"]')].map((d) => d.style.getPropertyValue('--d')), ['5', '0', '0'], 'price digits are odometer columns set to their values');
 assert.equal(q('[data-val="website"]').textContent, '£500', 'stage 1 answer shows on the Website bar straight away');
 pick('project_type', 'redesign');
 assert.equal(fig(), '£0', 'deselecting stage 1 returns to £0');
@@ -112,7 +113,7 @@ await tick();
   assert.equal(q4('[data-mwp="bar-next"]').getAttribute('aria-disabled'), 'true', 'bar Next disabled until answered');
   q4('[data-stage="project_type"] [data-answer-id="new-site"]').click();
   await t4();
-  assert.equal(q4('[data-mwp="bar-est-figure"]').textContent, '£500', 'bar mirrors the running figure');
+  assert.equal(q4('[data-mwp="bar-est-figure"]').getAttribute('data-value'), '£500', 'bar mirrors the running figure');
   assert.equal(q4('[data-mwp="bar-next"]').getAttribute('aria-disabled'), 'false', 'bar Next enabled once answered');
   q4('[data-mwp="bar-next"]').click();
   await t4();

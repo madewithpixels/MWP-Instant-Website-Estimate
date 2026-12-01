@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.6.0 — 1 December 2026
+
+Odometer price.
+
+- The price (and the sticky bar's copy) rolls digit by digit: each digit is a window onto a 0-9 strip, matched from the right and staggered, so £900 to £1,200 rolls the shared columns and the new digit in. New `odometer.js`; roll CSS in `motion.css`.
+- Replaces the v4.5.0 price tick (`.is-tick`). The text is now in `data-value` (and `aria-label`) on the element, not its `textContent`.
+- Reduced motion: digits change with no roll. Tune with `--mwp-odo-dur`, `--mwp-odo-ease`, `--mwp-odo-h`.
+
 ## v4.5.0 — 1 December 2026
 
 Motion.

@@ -1,7 +1,7 @@
 /* MWP Estimate — motion.
  * Steps slide in (from the right going forward, from the left going back), options
- * rise in one after another, a selected option settles, the price ticks when it
- * changes, and at the end the form and phone / email row drop in while the summary
+ * rise in one after another, a selected option settles, the price rolls like an
+ * odometer when it changes, and at the end the form and phone / email row drop in while the summary
  * glides down (that glide is in engine.js). Only runs when the visitor hasn't asked
  * for reduced motion.
  * Tune on the widget: --mwp-dur, --mwp-ease, --mwp-shift (step slide, px),
@@ -12,7 +12,22 @@
 @keyframes mwp-rise { from { opacity: 0; transform: translateY(var(--mwp-rise, 10px)); } }
 @keyframes mwp-settle { 0% { transform: scale(0.975); } 60% { transform: scale(1.012); } 100% { transform: none; } }
 @keyframes mwp-drop { from { opacity: 0; transform: translateY(-16px); } }
-@keyframes mwp-tick { from { opacity: 0.35; transform: translateY(6px); } }
+
+/* Odometer price: each digit is a window one line tall onto a 0-9 strip. */
+#mwp-adv [data-odo='digit'] {
+  display: inline-block;
+  height: var(--mwp-odo-h, 1.15em);
+  line-height: var(--mwp-odo-h, 1.15em);
+  overflow: hidden;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+#mwp-adv [data-odo='strip'] {
+  display: block;
+  transform: translateY(calc(var(--d, 0) * var(--mwp-odo-h, 1.15em) * -1));
+}
+#mwp-adv [data-odo='strip'] > span { display: block; height: var(--mwp-odo-h, 1.15em); }
+#mwp-adv [data-odo='char'] { display: inline-block; height: var(--mwp-odo-h, 1.15em); line-height: var(--mwp-odo-h, 1.15em); vertical-align: top; white-space: pre; }
 
 @media (prefers-reduced-motion: no-preference) {
   #mwp-adv [data-stage][data-active='true'] {
@@ -31,7 +46,10 @@
     animation-delay: calc(min(var(--i, 0), 8) * 50ms + 90ms), 0s;
   }
 
-  #mwp-adv [data-mwp='est-figure'].is-tick { animation: mwp-tick 0.35s ease-out; }
+  #mwp-adv [data-odo='strip'] {
+    transition: transform var(--mwp-odo-dur, 0.9s) var(--mwp-odo-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+    transition-delay: calc(var(--k, 0) * 45ms);
+  }
 
   #mwp-adv.mwp-cta-active [data-mwp='contact'] {
     animation: mwp-drop 0.55s var(--mwp-ease, cubic-bezier(0.22, 0.61, 0.36, 1)) 0.12s backwards;

@@ -69,7 +69,7 @@
   function setText(el, v) { if (el.textContent !== v) el.textContent = v; }
   function setAttr(el, k, v) { if (el.getAttribute(k) !== v) el.setAttribute(k, v); }
   function sync() {
-    setText(barFig, fig.textContent);
+    window.__mwpOdo(barFig, fig.getAttribute('data-value') || fig.textContent);
     var n = -1;
     psteps.forEach(function (p, i) {
       var done = p.classList.contains('is-done'), cur = p.classList.contains('is-current');
