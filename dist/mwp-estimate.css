@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.3.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.4.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -11,31 +11,50 @@
 #mwp-adv * {
   box-sizing: border-box;
 }
-#mwp-adv [data-mwp='track'] {
-  display: block;
-  height: 10px;
-  border-radius: 99px;
-  overflow: hidden;
-  transform: translateZ(0);
-}
+/* Breakdown rings. The track (Webflow class "IWA Track") sets the ring's size;
+   [data-fill] is the ring itself, drawn from --mwp-min / --mwp-max (0-100) that the
+   engine sets: a solid arc up to the low figure, a lighter arc on to the high one.
+   Tweak with --mwp-ring-width and --mwp-ring-track on the widget. */
+@property --mwp-min { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --mwp-max { syntax: '<number>'; inherits: false; initial-value: 0; }
+#mwp-adv [data-mwp='track'] { display: block; }
 #mwp-adv [data-fill] {
+  --ring: var(--teal);
+  --ring-w: var(--mwp-ring-width, 0.5rem);
   display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 99px;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--ring) 0%,
+    var(--ring) calc(var(--mwp-min) * 1%),
+    color-mix(in srgb, var(--ring) 40%, transparent) 0%,
+    color-mix(in srgb, var(--ring) 40%, transparent) calc(var(--mwp-max) * 1%),
+    var(--mwp-ring-track, rgba(255, 255, 255, 0.12)) 0%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w) - 1px), #000 calc(100% - var(--ring-w)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w) - 1px), #000 calc(100% - var(--ring-w)));
   transition:
-    width 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
+    --mwp-min 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    --mwp-max 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
     opacity 0.22s ease;
 }
-#mwp-adv [data-fill='website'] { background: var(--teal); }
-#mwp-adv [data-fill='brand'] { background: var(--raspberry); }
-#mwp-adv [data-fill='content'] { background: var(--coral); }
-#mwp-adv [data-fill='assets'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
-#mwp-adv [data-fill='func'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
+#mwp-adv [data-fill='website'] { --ring: var(--teal); }
+#mwp-adv [data-fill='brand'] { --ring: var(--raspberry); }
+#mwp-adv [data-fill='content'] { --ring: var(--coral); }
+#mwp-adv [data-fill='assets'] { --ring: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
+#mwp-adv [data-fill='func'] { --ring: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
+#mwp-adv [data-fill].is-preview { opacity: 0.55; }
 
-#mwp-adv [data-fill].is-preview {
-  opacity: 0.55;
-  background-image: color-mix(in hsl, currentcolor 90%, var(--darkgrey) 10%);
+/* Choice bubble: the Designer styles [data-choice] (class "IWA Bar Choice") as a bubble that
+   is hidden until its row is hovered, focused or tapped. Only those states live here. */
+#mwp-adv [data-mwp='bar-row'] { cursor: pointer; }
+#mwp-adv [data-mwp='bar-row'] [data-choice]:empty { display: none; }
+#mwp-adv [data-mwp='bar-row']:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 8px; }
+#mwp-adv [data-mwp='bar-row']:focus-visible [data-choice],
+#mwp-adv [data-mwp='bar-row'].is-open [data-choice] { opacity: 1; }
+@media (hover: hover) {
+  #mwp-adv [data-mwp='bar-row']:hover [data-choice] { opacity: 1; }
 }
 
 #mwp-adv [data-dot] {
@@ -159,7 +178,6 @@
     border-radius: 16px 16px 0 0;
     transform: none;
   }
-  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='bars'] { display: block; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est-caveat'] { display: block; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'] { display: none; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }

@@ -47,7 +47,10 @@ Webflow class names (`IWA Panel`, `IWA Option`, `mwp-dock-tiles` and so on) are 
 | `data-mwp="graph-col"` | Graph column. Closed by default at 991px and below; opens as a sheet above the bar. Gets `.is-open`. |
 | `data-mwp="graph-h"`, `data-mwp="graph-sub"` | Heading and sub. Heading text is set from `stageGraph` in prefs. |
 | `data-mwp="bars"` | Bar rows wrapper. Hidden in the collapsed mobile dock. |
-| `data-fill="<cat>"` | Bar fill. Width is set as a % of the category's scale. |
+| `data-mwp="bar-row"` | One breakdown row (ring, label, figure, choice). Gets `tabindex="0"`; tap or Enter / Space opens its choice bubble, hover and keyboard focus show it too. `.is-open` when tapped. |
+| `data-mwp="track"` | Wraps the ring. Its width (Webflow class `IWA Track`) sets the ring's size. |
+| `data-fill="<cat>"` | The ring. The engine sets `--mwp-min` and `--mwp-max` (0-100) on it, as a % of the category's scale: a solid arc to the low figure, a lighter arc on to the high one. Ring thickness and track colour: `--mwp-ring-width`, `--mwp-ring-track`. |
+| `data-choice="<cat>"` | The visitor's answer for that row. Style it in Webflow as a bubble (absolute, `opacity: 0`); the tool shows it on hover, focus or tap. Empty = not shown. |
 | `data-val="<cat>"` | "£a–£b" or "—". |
 | `data-mwp="est"` | Total row. Tapping it toggles the dock on mobile. |
 | `data-mwp="est-figure"` | Running estimate (£0 → £500 → range). |

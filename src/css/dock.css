@@ -35,7 +35,6 @@
     border-radius: 16px 16px 0 0;
     transform: none;
   }
-  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='bars'] { display: block; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est-caveat'] { display: block; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'] { display: none; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }

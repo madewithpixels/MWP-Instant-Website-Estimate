@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.4.0 — 1 December 2026
+
+The breakdown bars become rings.
+
+- Each category is a ring: a solid arc up to the low figure and a lighter arc on to the high one, as a % of the category's scale (`--mwp-min` / `--mwp-max` set on `[data-fill]`). The old fill width is gone.
+- Layout, ring size (`IWA Track` width), labels and the figure are Webflow classes; `IWA Bars` is a three-column grid.
+- The visitor's answer (`[data-choice]`) is a bubble over the ring, shown on hover, keyboard focus, or tap / Enter / Space (new `rings.js`). Rows get `tabindex="0"`.
+- The sheet no longer forces `display: block` on the breakdown, so the Webflow grid applies there too.
+
 ## v4.3.0 — 1 December 2026
 
 Slim bar, and the Estimate page's custom code folded into the tool.

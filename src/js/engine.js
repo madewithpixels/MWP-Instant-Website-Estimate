@@ -195,13 +195,18 @@
   var committed = compute(sel);
   function paint(r, pv) {
     P.categories.forEach(function (c) {
-      var mid = (r.cat[c.key][0] + r.cat[c.key][1]) / 2,
+      var lo = r.cat[c.key][0],
+        hi = r.cat[c.key][1],
         scv = SCALE[c.key] || 1;
-      var pct = mid > 0 ? Math.max(3, Math.min(100, (mid / scv) * 100)) : 0;
+      /* The ring: a solid arc up to the low figure, a lighter arc on to the high one,
+         both as a % of the category's scale. Any spend shows at least a sliver. */
+      var maxPct = hi > 0 ? Math.max(3, Math.min(100, (hi / scv) * 100)) : 0,
+        minPct = Math.min(maxPct, Math.max(0, (lo / scv) * 100));
       var fill = $('[data-fill="' + c.key + '"]'),
         val = $('[data-val="' + c.key + '"]');
       if (fill) {
-        fill.style.width = pct + '%';
+        fill.style.setProperty('--mwp-min', minPct.toFixed(2));
+        fill.style.setProperty('--mwp-max', maxPct.toFixed(2));
         fill.classList.toggle('is-preview', !!pv);
       }
       if (val) val.textContent = r.cat[c.key][1] ? range(r.cat[c.key][0], r.cat[c.key][1]) : '—';

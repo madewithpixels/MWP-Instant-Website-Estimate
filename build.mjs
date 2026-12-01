@@ -9,7 +9,7 @@ const CHECK = process.argv.includes('--check');
 
 // Order matters: prefs must exist before the engine reads them. The other
 // modules only need the markup and MutationObserver, so they follow.
-const JS = ['prefs', 'engine', 'dock', 'next-top', 'bar', 'touch'];
+const JS = ['prefs', 'engine', 'dock', 'next-top', 'bar', 'touch', 'rings'];
 const CSS = ['assessment', 'dock', 'next-top', 'bar'];
 
 const banner = `/*! MWP Instant Website Estimate v${pkg.version} | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */`;
