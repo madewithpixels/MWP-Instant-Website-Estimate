@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.2.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.3.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -111,6 +111,16 @@
   gap: 10px;
   width: 100%;
 }
+
+/* Touch: no tap delay on the buttons, and no hover lift left stuck after a tap */
+.iwa-btn { touch-action: manipulation; }
+@media (hover: none) {
+  .iwa-btn:hover { transform: none; }
+}
+/* Get in touch (tricolour Instant Advice Button): no scale on hover or focus inside
+   the estimate; the spinning border stays. Other pages keep their scale. */
+#mwp-adv .instant-quote-btn:hover,
+#mwp-adv .instant-quote-btn:focus { transform: none; }
 
 /* MWP Estimate — estimate breakdown sheet (991px and below).
  *

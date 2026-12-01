@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.2.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.3.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.2.0';
+  window.__MWP_ESTIMATE_LOADED__ = '4.3.0';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -23,6 +23,8 @@
     rounding: { minDownTo: 250, maxUpTo: 500 },
     /* Running figure shown once a stage-1 answer is picked, before stage 2 prices the build. */
     startFigure: 500,
+    /* true = hide the page's Back button on the last stage (the bar's Back still works). */
+    hideBackOnLast: false,
     /* Screens where Next scrolls the progress bar to the top (next-top.js). */
     scrollOnNext: '(max-width: 991px), (max-height: 800px)',
     graphScale: null /* null = auto per-category ceiling; or {website:8000,brand:900,content:1800,assets:1200,func:3750} */,
@@ -446,7 +448,10 @@
     return !!sel[s.id];
   }
   function updateNav() {
-    if (backBtn) backBtn.disabled = stageIndex === 0;
+    if (backBtn) {
+      backBtn.disabled = stageIndex === 0;
+      if (P.hideBackOnLast) show(backBtn, stageIndex !== LAST);
+    }
     if (nextBtn) {
       show(nextBtn, stageIndex !== LAST);
       nextBtn.disabled = !stageComplete(stageIndex);
@@ -823,6 +828,45 @@
     mo.observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'aria-disabled', 'disabled'] });
     mo.observe(fig, { childList: true, characterData: true, subtree: true });
   }
+})();
+
+/* ---- touch.js ---- */
+/* MWP Assessment — one tap always counts on Back / Next (and the bar's buttons).
+ * On touch screens a tap with a little finger drift, or a quick double tap,
+ * can be swallowed or doubled by the browser. A single-finger tap that moves
+ * under 10px is turned into one click, and a second one inside 450ms is dropped.
+ */
+(function () {
+  'use strict';
+  var MOVE = 10,
+    GAP = 450,
+    sx = 0,
+    sy = 0,
+    moved = false,
+    last = 0;
+  function btn(e) {
+    return e.target.closest && e.target.closest('[data-mwp="next"],[data-mwp="back"]');
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (!btn(e) || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    moved = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!btn(e) || !e.touches.length) return;
+    if (Math.abs(e.touches[0].clientX - sx) > MOVE || Math.abs(e.touches[0].clientY - sy) > MOVE) moved = true;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    var b = btn(e);
+    if (!b || moved || !e.cancelable || e.changedTouches.length !== 1) return;
+    if (b.getAttribute('aria-disabled') === 'true' || b.disabled) return;
+    var now = Date.now();
+    if (now - last < GAP) return e.preventDefault();
+    last = now;
+    e.preventDefault();
+    b.click();
+  }, { passive: false });
 })();
 
   }

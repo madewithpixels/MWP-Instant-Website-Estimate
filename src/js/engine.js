@@ -384,7 +384,10 @@
     return !!sel[s.id];
   }
   function updateNav() {
-    if (backBtn) backBtn.disabled = stageIndex === 0;
+    if (backBtn) {
+      backBtn.disabled = stageIndex === 0;
+      if (P.hideBackOnLast) show(backBtn, stageIndex !== LAST);
+    }
     if (nextBtn) {
       show(nextBtn, stageIndex !== LAST);
       nextBtn.disabled = !stageComplete(stageIndex);

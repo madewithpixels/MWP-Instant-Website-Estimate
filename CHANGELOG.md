@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.3.0 — 1 December 2026
+
+Slim bar, and the Estimate page's custom code folded into the tool.
+
+- Bar: slimmer Back (36px), left-aligned price in bold with the `KernTight - XXS` tracking, larger at tablet; the "Estimated investment" eyebrow shows at tablet (768-991px) only.
+- New pref `hideBackOnLast` (default false): hides the page's Back button on the last stage. The bar's Back still works.
+- New `touch.js`: one tap always counts on Back / Next (single finger, under 10px movement, double taps within 450ms dropped).
+- CSS: `touch-action: manipulation` and no stuck hover on touch for `.iwa-btn`; no scale on hover/focus for the Instant Advice Button inside the estimate.
+
 ## v4.2.0 — 1 December 2026
 
 Phone bar and sheet clean-up.
