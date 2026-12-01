@@ -734,7 +734,8 @@
     '<a href="#" role="button" aria-label="Back" class="iwa-btn iwa-btn-ghost" data-mwp="bar-back">' +
       '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' +
     '</a>' +
-    '<button type="button" data-mwp="bar-est" aria-expanded="false" aria-label="Estimated investment">' +
+    '<button type="button" data-mwp="bar-est" aria-expanded="false">' +
+      '<span data-mwp="bar-est-label">Estimated investment</span>' +
       '<span data-mwp="bar-est-figure"></span>' +
     '</button>' +
     '<span data-mwp="bar-pips" role="progressbar" aria-valuemin="1" aria-valuemax="' + psteps.length + '" aria-label="Progress">' + pips + '</span>' +

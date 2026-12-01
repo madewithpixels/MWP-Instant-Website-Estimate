@@ -185,7 +185,7 @@
 }
 
 /* MWP Estimate — tablet and mobile sticky bottom bar (991px and below).
- * bar.js builds [data-mwp="bar"]: Back arrow | estimated investment (left aligned) | Next,
+ * bar.js builds [data-mwp="bar"]: Back arrow | estimated investment | Next,
  * with the step 1–6 marker along the top edge.
  * The button carries IWA Btn classes (styled in Webflow); the rest is
  * functional layout, so it lives here. Colours fall back to the panel tones.
@@ -221,12 +221,21 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+    gap: 2px;
     min-width: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   #mwp-adv [data-mwp='bar-est']:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  #mwp-adv [data-mwp='bar-est-figure'] { font-size: 1.25rem; line-height: 1.15; font-weight: 700; white-space: nowrap; }
+  #mwp-adv [data-mwp='bar-est-label'] { font-size: 0.6875rem; line-height: 1.2; opacity: 0.7; white-space: nowrap; }
+  /* Price: --_typography---kerntight-xxs is the Designer's "KernTight - XXS" variable */
+  #mwp-adv [data-mwp='bar-est-figure'] {
+    font-size: 1.625rem;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: var(--_typography---kerntight-xxs, -0.03em);
+    white-space: nowrap;
+  }
   #mwp-adv [data-mwp='bar-est-figure']::after {
     content: '';
     display: inline-block;
@@ -297,6 +306,9 @@
 /* Phones: the breakdown is gone, so the figure is only a close control on the
    contact stage. Before that it is just the running total. */
 @media screen and (max-width: 767px) {
+  /* Phones: no eyebrow, a smaller (still bold) price */
+  #mwp-adv [data-mwp='bar-est-label'] { display: none; }
+  #mwp-adv [data-mwp='bar-est-figure'] { font-size: 1.25rem; font-weight: 800; }
   #mwp-adv:not(.mwp-cta-active) [data-mwp='bar-est'] { pointer-events: none; cursor: default; }
   #mwp-adv:not(.mwp-cta-active) [data-mwp='bar-est-figure']::after { display: none; }
 }
