@@ -60,6 +60,21 @@ assert.equal(q('[data-f="project_type"]').value, 'new-site', 'hidden fields carr
 assert.equal(q('[data-f="features"]').value, 'blog, booking', 'features carried');
 assert.ok(Number(q('[data-f="estimate_min"]').value) > 0, 'estimate_min filled');
 assert.ok(!R.querySelector('[data-f="result_type"]'), 'no result_type field any more');
+// Features follow the website size (v4.1.0)
+const est = () => [Number(q('[data-f="estimate_min"]').value), Number(q('[data-f="estimate_max"]').value)];
+assert.deepEqual(est(), [1250, 4000], 'small: unchanged by the size multiplier (blog + booking)');
+pick('website_size', 'large');
+assert.deepEqual(est(), [4250, 9000], 'large: blog band x1.5 and booking x1.5');
+pick('features', 'crm');
+assert.deepEqual(est(), [5000, 9500], 'large: CRM is a fixed 750');
+pick('features', 'team');
+assert.deepEqual(est(), [5250, 10000], 'large: CMS band picked by all collections, only the scaling share multiplied (x1.25)');
+pick('website_size', 'medium');
+assert.deepEqual(est(), [2750, 6500], 'medium: x1.25 on booking, CMS band x1.125 (1 of 2 collections scales), CRM 500');
+pick('website_size', 'notsure');
+assert.deepEqual(est(), [2250, 4000], '"Not sure": no multiplier and the small CRM tier (350)');
+pick('features', 'team'); pick('features', 'crm'); pick('website_size', 'small');
+assert.deepEqual(est(), [1250, 4000], 'back to the small baseline');
 // Submit: invalid form does not submit, valid form does
 let submitted = 0;
 q('#cf').addEventListener('submit', (e) => { e.preventDefault(); submitted++; });

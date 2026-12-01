@@ -35,6 +35,9 @@
       large: { everything: [0, 0], some: [500, 1000], help: [750, 1500] },
       notsure: { everything: [0, 0], some: [150, 350], help: [350, 700] },
     },
+    /* Features marked data-size-scale are multiplied by the website size chosen at stage 2.
+       "Not sure" and no size use 1. Forms and CRM use fixed per-size prices (data-feature-small/-medium/-large) instead. */
+    featureSizeScale: { small: 1, medium: 1.25, large: 1.5, notsure: 1 },
     cmsBands: [
       { upTo: 1, range: [0, 250] },
       { upTo: 2, range: [250, 500] },

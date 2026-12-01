@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.1.0 — 1 December 2026
+
+Feature prices now follow the website size chosen at stage 2.
+
+- `featureSizeScale` in the prefs: small 1, medium 1.25, large 1.5, "Not sure" 1 (and no size yet = 1).
+- An option with `data-size-scale="true"` has its `data-feature-min/max` multiplied by that figure. CMS options with it scale their share of the CMS band: the band is still picked by the count of all collections, and only the scaling share of it is multiplied (blog + team on a large site = band 2 x 1.25).
+- An option with `data-feature-small`, `data-feature-medium` and `data-feature-large` is a fixed price per size instead (min = max). "Not sure" and no size use the small figure.
+- Graph ceilings for the Functionality bar allow for the large multiplier and the tier prices.
+- Smoke test covers small, medium, large and "Not sure" with scaling, tiered and flat features.
+
 ## v4.0.3 — 30 November 2026
 
 Fix (found by inspecting the live page): the Webflow form is a 3-column grid, so the button's `width: 100%` only filled its one column. It now spans all three columns (`grid-column: span 3`), as does the form heading, and the arrow block keeps its 76px width so it doesn't stretch with the button.

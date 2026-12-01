@@ -87,6 +87,17 @@ Content cost depends on site size. It's only counted once a size is chosen.
 
 Any `consultation` option sets the **bespoke** flag. The running estimate note then mentions it.
 
+## Features follow the website size (v4.1.0)
+
+`featureSizeScale` in the prefs: small **1**, medium **1.25**, large **1.5**, "Not sure" **1**. It is applied through two option attributes in the Designer:
+
+| Attribute | Effect |
+| --- | --- |
+| `data-size-scale="true"` | The option's `data-feature-min/max` are multiplied by the size figure. On a CMS option, its share of the CMS band is multiplied (the band is picked by all collections; the multiplier is `1 + (size - 1) x scaling collections / all collections`). |
+| `data-feature-small` / `-medium` / `-large` | A fixed price per size (min = max), instead of a range. "Not sure" and no size use the small figure. |
+
+Set in Webflow as of 1 December 2026: scaling = blog, services, portfolio, events, ecommerce, booking. Tiered = advanced forms (£350 / £500 / £750) and CRM/Email (£350 / £500 / £750). Flat = downloads, testimonials, team, social. `ai` and `bespoke` stay unpriced.
+
 ## Worked example
 
 New site, small website, we have a logo, content exists and needs refining, some imagery, blog and booking system:

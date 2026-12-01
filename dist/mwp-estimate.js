@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.0.3 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.1.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.0.3';
+  window.__MWP_ESTIMATE_LOADED__ = '4.1.0';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -42,6 +42,9 @@
       large: { everything: [0, 0], some: [500, 1000], help: [750, 1500] },
       notsure: { everything: [0, 0], some: [150, 350], help: [350, 700] },
     },
+    /* Features marked data-size-scale are multiplied by the website size chosen at stage 2.
+       "Not sure" and no size use 1. Forms and CRM use fixed per-size prices (data-feature-small/-medium/-large) instead. */
+    featureSizeScale: { small: 1, medium: 1.25, large: 1.5, notsure: 1 },
     cmsBands: [
       { upTo: 1, range: [0, 250] },
       { upTo: 2, range: [250, 500] },
@@ -88,6 +91,9 @@
     ['data-cms-count', 'cmsCount'],
     ['data-feature-min', 'featureMin'],
     ['data-feature-max', 'featureMax'],
+    ['data-feature-small', 'tierSmall'],
+    ['data-feature-medium', 'tierMedium'],
+    ['data-feature-large', 'tierLarge'],
   ];
   var STAGES = $$('[data-stage]').map(function (el, i) {
     return {
@@ -101,6 +107,7 @@
         NUM.forEach(function (p) {
           if (o.hasAttribute(p[0])) d[p[1]] = parseFloat(o.getAttribute(p[0]));
         });
+        if (o.hasAttribute('data-size-scale')) d.sizeScale = o.getAttribute('data-size-scale') !== 'false';
         if (o.hasAttribute('data-complexity')) d.complexity = o.getAttribute('data-complexity');
         return { id: o.getAttribute('data-answer-id'), label: o.getAttribute('data-label') || (o.textContent || '').trim(), tags: (o.getAttribute('data-result-tags') || '').split(/\s+/).filter(Boolean), data: d, el: o };
       }),
@@ -173,15 +180,31 @@
       var a = optData('visual_assets', s.visual_assets).data;
       cat.assets = [a.assetMin || 0, a.assetMax || 0];
     }
-    var cms = 0,
+    /* Features follow the website size: options marked data-size-scale are multiplied by
+       P.featureSizeScale[size]; options with data-feature-small/-medium/-large are fixed
+       per-size prices instead. No size yet, or "Not sure", uses the small figures. */
+    var sizeKey = s.website_size === 'medium' || s.website_size === 'large' ? s.website_size : 'small',
+      mult = (P.featureSizeScale && P.featureSizeScale[s.website_size]) || 1,
+      cms = 0,
+      cmsScaling = 0,
       fMin = 0,
       fMax = 0;
     (s.features || []).forEach(function (fid) {
       var o = optData('features', fid),
-        d = o.data || {};
-      if (d.cmsCount) cms += d.cmsCount;
-      if (d.featureMin) fMin += d.featureMin;
-      if (d.featureMax) fMax += d.featureMax;
+        d = o.data || {},
+        tier = d[sizeKey === 'small' ? 'tierSmall' : sizeKey === 'medium' ? 'tierMedium' : 'tierLarge'];
+      if (d.cmsCount) {
+        cms += d.cmsCount;
+        if (d.sizeScale) cmsScaling += d.cmsCount;
+      }
+      if (tier != null) {
+        fMin += tier;
+        fMax += tier;
+      } else {
+        var k = d.sizeScale ? mult : 1;
+        if (d.featureMin) fMin += d.featureMin * k;
+        if (d.featureMax) fMax += d.featureMax * k;
+      }
       if (d.complexity === 'consultation') consult = true;
       tags = tags.concat(o.tags || []);
     });
@@ -189,8 +212,10 @@
       var band = P.cmsBands.filter(function (x) {
         return cms <= x.upTo;
       })[0].range;
-      fMin += band[0];
-      fMax += band[1];
+      /* the band is picked by all collections; only the share that scales gets the size multiplier */
+      var bk = 1 + (mult - 1) * (cmsScaling / cms);
+      fMin += band[0] * bk;
+      fMax += band[1] * bk;
     }
     cat.func = [fMin, fMax];
     var tMin = 0,
@@ -202,6 +227,7 @@
     return { cat: cat, totalMin: tMin, totalMax: tMax, roundedMin: roundMin(tMin), roundedMax: roundMax(tMax), tags: tags, consult: consult, started: !!s.project_type };
   }
   function autoScale() {
+    var TOPMULT = Math.max.apply(null, [1].concat(Object.keys(P.featureSizeScale || {}).map(function (k) { return P.featureSizeScale[k]; })));
     var sc = {};
     P.categories.forEach(function (c) {
       sc[c.key] = 0;
@@ -212,7 +238,10 @@
         if ('baseMax' in d) sc.website = Math.max(sc.website, d.baseMax);
         if ('brandMax' in d) sc.brand = Math.max(sc.brand, d.brandMax);
         if ('assetMax' in d) sc.assets = Math.max(sc.assets, d.assetMax);
-        if ('featureMax' in d) sc._feat = Math.max(sc._feat || 0, d.featureMax);
+        if ('featureMax' in d) sc._feat = Math.max(sc._feat || 0, d.featureMax * (d.sizeScale ? TOPMULT : 1));
+        ['tierSmall', 'tierMedium', 'tierLarge'].forEach(function (t) {
+          if (t in d) sc._feat = Math.max(sc._feat || 0, d[t]);
+        });
       });
     });
     Object.keys(P.contentMatrix).forEach(function (z) {
@@ -220,7 +249,7 @@
         sc.content = Math.max(sc.content, P.contentMatrix[z][k][1]);
       });
     });
-    sc.func = P.cmsBands[P.cmsBands.length - 1].range[1] + (sc._feat || 0);
+    sc.func = P.cmsBands[P.cmsBands.length - 1].range[1] * TOPMULT + (sc._feat || 0);
     delete sc._feat;
     return sc;
   }
