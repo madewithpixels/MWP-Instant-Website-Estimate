@@ -147,4 +147,37 @@ await tick();
   q5('[data-mwp="bar-next"]').click();
   assert.ok(q5('[data-mwp="graph-col"]').classList.contains('is-open'), 'Get in touch opens the sheet');
 }
+// Designer-owned bar button ([data-mwp="bar-cta"]) and the phone rules
+{
+  const html = readFileSync('test/fixture.html', 'utf8').replace('</section>', '<a href="#" data-mwp="bar-cta">Get in touch</a></section>');
+  const { window: w6 } = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: 'outside-only' });
+  w6.matchMedia = () => ({ matches: true });
+  w6.HTMLElement.prototype.scrollIntoView = function () {};
+  w6.scrollTo = function () {};
+  w6.eval(readFileSync(process.argv[2] || 'dist/mwp-estimate.js', 'utf8'));
+  if (w6.document.readyState === 'loading') await new Promise((r) => w6.document.addEventListener('DOMContentLoaded', r));
+  const R6 = w6.document.getElementById('mwp-adv');
+  const q6 = (s) => R6.querySelector(s);
+  const t6 = () => new Promise((r) => setTimeout(r, 0));
+  const go = async (st, id) => { q6(`[data-stage="${st}"] [data-answer-id="${id}"]`).click(); q6('[data-mwp="next"]').click(); await t6(); };
+  const cta = q6('[data-mwp="bar-cta"]');
+  assert.equal(cta.parentNode, q6('[data-mwp="bar"]'), 'the Designer button is moved into the bar');
+  assert.ok(cta.hidden, 'Designer button hidden during the questions');
+  assert.ok(!q6('[data-mwp="bar-next"]').hidden, 'bar Next shown during the questions');
+  q6('[data-mwp="bar-est"]').click();
+  assert.ok(!q6('[data-mwp="graph-col"]').classList.contains('is-open'), 'phones: the figure opens nothing before the contact stage');
+  await go('project_type', 'new-site'); await go('website_size', 'small'); await go('brand_state', 'logo-only'); await go('content_state', 'some'); await go('visual_assets', 'some-imagery');
+  await t6();
+  assert.ok(!cta.hidden, 'Designer button shown on the contact stage');
+  assert.ok(q6('[data-mwp="bar-next"]').hidden, 'bar Next hidden on the contact stage');
+  assert.equal(cta.textContent, 'Get in touch', 'label comes from the Designer');
+  cta.click();
+  await t6();
+  assert.ok(q6('[data-mwp="graph-col"]').classList.contains('is-open'), 'Designer button opens the sheet');
+  assert.ok(q6('[data-mwp="bar"]').classList.contains('is-sheet-open'), 'bar knows the sheet is open');
+  q6('[data-mwp="bar-est"]').click();
+  await t6();
+  assert.ok(!q6('[data-mwp="graph-col"]').classList.contains('is-open'), 'the figure closes the sheet on the contact stage');
+  assert.ok(!q6('[data-mwp="bar"]').classList.contains('is-sheet-open'), 'bar button returns once the sheet closes');
+}
 console.log('smoke: all checks passed');

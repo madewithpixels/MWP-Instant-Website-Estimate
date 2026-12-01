@@ -38,7 +38,7 @@ Webflow class names (`IWA Panel`, `IWA Option`, `mwp-dock-tiles` and so on) are 
 
 ## Tablet and mobile bar (991px and below)
 
-`bar.js` builds `data-mwp="bar"` itself and appends it to `#mwp-adv`; there is nothing to add in Webflow. It needs `next`, `back`, `est-figure` and the `pstep` elements, Once started, at 991px and below, `bar.css` hides `nav` (Back/Next), every `next-top` and `progress-wrap`, and the bar's buttons do their jobs. On the last stage the bar's button reads "Get in touch" and opens the sheet holding the contact form. Generated hooks: `bar-back`, `bar-est` (opens the breakdown sheet), `bar-est-figure`, `bar-pips` / `bar-pip`, `bar-next`. It also needs `back` for the arrow.
+`bar.js` builds `data-mwp="bar"` itself and appends it to `#mwp-adv`; there is nothing to add in Webflow. It needs `next`, `back`, `est-figure` and the `pstep` elements, Once started, at 991px and below, `bar.css` hides `nav` (Back/Next), every `next-top` and `progress-wrap`, and the bar's buttons do their jobs. On the last stage the bar's button reads "Get in touch" and opens the sheet holding the contact form. Optional: a `data-mwp="bar-cta"` link anywhere in the widget is moved into the bar and replaces the bar's Next from the last stage on, so "Get in touch" is styled in Webflow (class `IWA Bar CTA`). Generated hooks: `bar-back`, `bar-est` (opens the breakdown sheet), `bar-est-figure`, `bar-pips` / `bar-pip`, `bar-next`. It also needs `back` for the arrow.
 
 ## Live graph (graph column / breakdown sheet)
 

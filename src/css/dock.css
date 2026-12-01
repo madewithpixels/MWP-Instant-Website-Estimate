@@ -40,6 +40,16 @@
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'] { display: none; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }
   #mwp-adv [data-mwp='graph-col'] [data-mwp='dock-toggle'] { display: none; }
-
 }
+
+/* Phones: no breakdown (it only costs space) and a taller sheet, so the
+   contact form fits without scrolling past the estimate. */
+@media screen and (max-width: 767px) {
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='bars'],
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'],
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est-caveat'] { display: none; }
+  #mwp-adv [data-mwp='graph-col'].is-open {
+    max-height: calc(100vh - var(--mwp-bar-h, 72px) - env(safe-area-inset-bottom, 0px) - 24px);
+    max-height: calc(100svh - var(--mwp-bar-h, 72px) - env(safe-area-inset-bottom, 0px) - 24px);
+  }
 }

@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.1.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.2.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -154,8 +154,18 @@
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'] { display: none; }
   #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est'] { padding-right: 0; }
   #mwp-adv [data-mwp='graph-col'] [data-mwp='dock-toggle'] { display: none; }
-
 }
+
+/* Phones: no breakdown (it only costs space) and a taller sheet, so the
+   contact form fits without scrolling past the estimate. */
+@media screen and (max-width: 767px) {
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='bars'],
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='dock-tiles'],
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='est-caveat'] { display: none; }
+  #mwp-adv [data-mwp='graph-col'].is-open {
+    max-height: calc(100vh - var(--mwp-bar-h, 72px) - env(safe-area-inset-bottom, 0px) - 24px);
+    max-height: calc(100svh - var(--mwp-bar-h, 72px) - env(safe-area-inset-bottom, 0px) - 24px);
+  }
 }
 
 /* MWP Estimate — extra Next buttons beside each question.
@@ -181,6 +191,10 @@
  * functional layout, so it lives here. Colours fall back to the panel tones.
  */
 #mwp-adv [data-mwp='bar'] { display: none; }
+/* Designer-owned "Get in touch": parked until bar.js moves it into the bar */
+#mwp-adv > [data-mwp='bar-cta'] { display: none; }
+#mwp-adv [data-mwp='bar-cta'][hidden],
+#mwp-adv [data-mwp='bar-next'][hidden] { display: none !important; }
 
 @media screen and (max-width: 991px) {
   /* The bar replaces what it summarises */
@@ -259,6 +273,18 @@
   #mwp-adv [data-mwp='bar-back'][aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
   #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; min-height: 48px; white-space: nowrap; text-align: center; }
   #mwp-adv [data-mwp='bar-next'][aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+  #mwp-adv [data-mwp='bar-cta'] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  /* Sheet open on the contact stage: its own form button does the job */
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-cta'],
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-next'] { display: none; }
 
   /* Where the bar's pieces used to be */
   #mwp-adv [data-mwp='nav'],
@@ -269,3 +295,11 @@
   /* Clearance so the question panel ends above the bar */
   #mwp-adv [data-mwp='q-col'] { margin-bottom: 96px; }
 }
+
+/* Phones: the breakdown is gone, so the figure is only a close control on the
+   contact stage. Before that it is just the running total. */
+@media screen and (max-width: 767px) {
+  #mwp-adv:not(.mwp-cta-active) [data-mwp='bar-est'] { pointer-events: none; cursor: default; }
+  #mwp-adv:not(.mwp-cta-active) [data-mwp='bar-est-figure']::after { display: none; }
+}
+

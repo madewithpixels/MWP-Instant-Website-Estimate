@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.2.0 — 1 December 2026
+
+Phone bar and sheet clean-up.
+
+- The bar's "Get in touch" can be a Designer element: any `[data-mwp="bar-cta"]` inside the widget is moved into the bar and shown from the contact stage on, in place of Next. Its look is the Webflow class (`IWA Bar CTA`). With none, the bar's own button still changes its label, as before.
+- While the sheet is open on the contact stage the bar's button is hidden (the form has its own), and the figure closes the sheet.
+- At 767px and below the breakdown is gone (bars, tiles and the caveat are hidden in the sheet), the figure's chevron only shows on the contact stage, and before then the figure opens nothing. The sheet is taller (to the top of the screen less the bar).
+
 ## v4.1.1 — 1 December 2026
 
 The phone and email icons are now real elements in the Designer (inline SVG embeds, class `Contact CTA Icon`, inside each link, coloured by the link text), so the tool no longer draws them. Its CSS mask icons (`::before`, `--mwp-ico`) are removed; the row layout rules stay.
