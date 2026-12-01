@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.1.1 — 1 December 2026
+
+The phone and email icons are now real elements in the Designer (inline SVG embeds, class `Contact CTA Icon`, inside each link, coloured by the link text), so the tool no longer draws them. Its CSS mask icons (`::before`, `--mwp-ico`) are removed; the row layout rules stay.
+
 ## v4.1.0 — 1 December 2026
 
 Feature prices now follow the website size chosen at stage 2.
