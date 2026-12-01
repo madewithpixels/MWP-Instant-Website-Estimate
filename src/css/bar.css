@@ -1,5 +1,5 @@
 /* MWP Estimate — tablet and mobile sticky bottom bar (991px and below).
- * bar.js builds [data-mwp="bar"]: Back arrow | estimated investment | Next,
+ * bar.js builds [data-mwp="bar"]: Back arrow | estimated investment (left aligned) | Next,
  * with the step 1–6 marker along the top edge.
  * The button carries IWA Btn classes (styled in Webflow); the rest is
  * functional layout, so it lives here. Colours fall back to the panel tones.
@@ -33,15 +33,13 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 2px;
+    align-items: flex-start;
+    text-align: left;
     min-width: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   #mwp-adv [data-mwp='bar-est']:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  #mwp-adv [data-mwp='bar-est-label'] { font-size: 0.6875rem; line-height: 1.2; opacity: 0.7; white-space: nowrap; }
   #mwp-adv [data-mwp='bar-est-figure'] { font-size: 1.25rem; line-height: 1.15; font-weight: 700; white-space: nowrap; }
   #mwp-adv [data-mwp='bar-est-figure']::after {
     content: '';
@@ -73,14 +71,14 @@
   #mwp-adv [data-mwp='bar-pip'].is-done { background-color: rgba(255, 255, 255, 0.85); }
   #mwp-adv [data-mwp='bar-pip'].is-current { background-color: var(--raspberry, #d94f70); }
 
-  /* Back arrow: a square ghost button the same height as Next */
+  /* Back arrow: a slim ghost button the same height as Next */
   #mwp-adv [data-mwp='bar-back'] {
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 48px;
-    min-width: 48px;
+    width: 36px;
+    min-width: 36px;
     height: 48px;
     padding: 0;
   }
