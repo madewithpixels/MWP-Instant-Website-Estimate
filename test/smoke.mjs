@@ -19,6 +19,9 @@ const pick = (stage, id) => q(`[data-stage="${stage}"] [data-answer-id="${id}"]`
 const next = () => q('[data-mwp="next"]').click();
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
+// Motion hooks: option positions, step direction, price tick
+assert.equal(q('[data-stage="project_type"] [data-answer-id="redesign"]').style.getPropertyValue('--i'), String([...q('[data-stage="project_type"]').querySelectorAll('[data-answer-id]')].indexOf(q('[data-stage="project_type"] [data-answer-id="redesign"]'))), 'options get their position (--i)');
+assert.equal(R.getAttribute('data-dir'), 'fwd', 'first step direction is forward');
 const label = () => q('[data-mwp="stage-label"]').textContent;
 assert.equal(label(), 'Step 1 of 6 — Your project', 'step label on load');
 assert.equal(q('[data-mwp="graph-h"]').textContent, 'What’s shaping your estimate', 'side panel heading during questions');
@@ -31,6 +34,7 @@ top1.click();
 assert.equal(q('[data-stage="project_type"]').getAttribute('data-active'), 'true', 'disabled top Next does nothing');
 pick('project_type', 'redesign');
 assert.equal(fig(), '£500', 'stage 1 answer shows start figure');
+assert.ok(q('[data-mwp="est-figure"]').classList.contains('is-tick'), 'price ticks when it changes');
 assert.equal(q('[data-val="website"]').textContent, '£500', 'stage 1 answer shows on the Website bar straight away');
 pick('project_type', 'redesign');
 assert.equal(fig(), '£0', 'deselecting stage 1 returns to £0');

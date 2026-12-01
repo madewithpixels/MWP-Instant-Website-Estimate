@@ -84,3 +84,7 @@ Hidden `<input data-f="…">` fields inside the contact form carry the answers i
 ## Classes the scripts add
 
 `.mwp-cta-active` (on `#mwp-adv` from the last stage), `.is-selected`, `.is-done`, `.is-current`, `.is-preview`, `.is-open`.
+
+## Motion hooks
+
+`motion.css` and `engine.js` set: `data-dir` (`fwd` / `back`) on the widget, `--i` on each `[data-answer-id]`, `.is-tick` on `est-figure`. Nothing is needed in Webflow. Variables on the widget: `--mwp-dur`, `--mwp-ease`, `--mwp-shift`, `--mwp-rise`.

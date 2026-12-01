@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.4.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.5.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.4.0';
+  window.__MWP_ESTIMATE_LOADED__ = '4.5.0';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -284,7 +284,15 @@
       if (note) note.textContent = '';
       return;
     }
-    if (fig) fig.textContent = range(r.roundedMin, r.roundedMax);
+    if (fig) {
+      var txt = range(r.roundedMin, r.roundedMax);
+      if (fig.textContent !== txt) {
+        fig.textContent = txt;
+        fig.classList.remove('is-tick');
+        void fig.offsetWidth;
+        fig.classList.add('is-tick');
+      }
+    }
     if (note) note.textContent = r.consult ? P.bespokeNote : '';
   }
   var CAT_STAGE = { website: 'website_size', brand: 'brand_state', content: 'content_state', assets: 'visual_assets' };
@@ -411,6 +419,24 @@
     if (!el) return;
     el.style.display = on ? '' : 'none';
   }
+  /* Motion: respects the visitor's reduced-motion setting (and the pref that follows it). */
+  function calm() {
+    return !!(P.behaviour.respectReducedMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  /* Each option gets its position in its stage, so CSS can stagger them in (--i). */
+  STAGES.forEach(function (st) {
+    $$('[data-answer-id]', st.el).forEach(function (o, i) {
+      o.style.setProperty('--i', i);
+    });
+  });
+  /* FLIP: after the layout above an element changes, glide it from where it was. */
+  function glide(el, y0) {
+    if (!el || y0 == null || !el.animate || calm()) return;
+    var y1 = el.getBoundingClientRect().top - dockEl.getBoundingClientRect().top;
+    var d = y0 - y1;
+    if (Math.abs(d) < 2) return;
+    el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+  }
   function setContact(on) {
     root.classList.toggle('mwp-cta-active', on);
     contactEls.forEach(function (el) {
@@ -463,6 +489,9 @@
     }
   }
   function showStage(n) {
+    var barsEl = $('[data-mwp="bars"]');
+    var y0 = barsEl && dockEl && dockEl.offsetParent ? barsEl.getBoundingClientRect().top - dockEl.getBoundingClientRect().top : null;
+    root.setAttribute('data-dir', typeof stageIndex === 'number' && n < stageIndex ? 'back' : 'fwd');
     stageIndex = n;
     STAGES.forEach(function (s, i) {
       var on = i === n;
@@ -484,6 +513,7 @@
     updateNav();
     T('[data-mwp="graph-h"]', P.stageGraph.heading);
     T('[data-mwp="graph-sub"]', P.stageGraph.sub);
+    glide(barsEl, y0);
   }
   function next() {
     if (!stageComplete(stageIndex)) return;

@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.5.0 — 1 December 2026
+
+Motion.
+
+- Steps slide in (from the right going forward, from the left going back: `data-dir` on the widget). Options rise in one after another (`--i` on each option, capped at 8 steps of delay), and a selected option settles.
+- The price ticks when it changes (`.is-tick` on `[data-mwp="est-figure"]`).
+- At the end the form and the phone / email row drop in, and the summary glides down to its new place under them (a FLIP glide in `engine.js`).
+- Everything respects reduced motion (CSS media query, and `behaviour.respectReducedMotion` for the glide). Tune on the widget with `--mwp-dur`, `--mwp-ease`, `--mwp-shift`, `--mwp-rise`. New `motion.css`.
+
 ## v4.4.0 — 1 December 2026
 
 The breakdown bars become rings.
