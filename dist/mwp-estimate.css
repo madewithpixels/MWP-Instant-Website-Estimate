@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.6.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.6.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -56,18 +56,6 @@
 @media (hover: hover) {
   #mwp-adv [data-mwp='bar-row']:hover [data-choice] { opacity: 1; }
 }
-
-#mwp-adv [data-dot] {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-}
-#mwp-adv [data-dot='website'] { background: var(--teal); }
-#mwp-adv [data-dot='brand'] { background: var(--raspberry); }
-#mwp-adv [data-dot='content'] { background: var(--coral); }
-#mwp-adv [data-dot='assets'] { background: color-mix(in hsl, var(--raspberry) 30%, var(--teal) 70%); }
-#mwp-adv [data-dot='func'] { background: color-mix(in hsl, var(--raspberry) 50%, var(--coral) 50%); }
 
 #mwp-adv [data-answer-id] { cursor: pointer; }
 #mwp-adv [data-answer-id]:focus-visible {

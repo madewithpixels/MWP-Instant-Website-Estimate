@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.6.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.6.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.6.1';
+  window.__MWP_ESTIMATE_LOADED__ = '4.6.2';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.

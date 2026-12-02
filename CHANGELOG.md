@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.6.2 — 2 December 2026
+
+Removed the `[data-dot]` colour-dot rules. The dots were dropped from the Designer markup when the bars became rings; nothing else changes.
+
 ## v4.6.1 — 1 December 2026
 
 Motion numbers move into the Webflow Tuning collection.
