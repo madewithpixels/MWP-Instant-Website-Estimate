@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.6.3 — 7 December 2026
+
+Odometer: quicker, and it rolls from the price on screen.
+
+- Each number in the price now keeps its own columns. Before, digits were matched from the right across the whole "£500–£1,500" text, so when the price changed shape (a single figure becoming a range, or the low figure gaining a digit) many columns were replaced with new ones that rolled up from 0. Now the low and high figures are matched separately, and digits within each figure from the right.
+- When a high figure first appears after a single figure, it starts from the digits already on screen. A column that is genuinely new (a leading 1) rolls up from 0, one step.
+- Faster defaults: roll 900 ms → 450 ms, digit stagger 45 ms → 25 ms (the fallbacks for the Webflow Tuning variables "Estimate Odometer Roll ms" and "Estimate Odometer Digit Stagger ms"; a value set in Webflow still wins).
+
 ## v4.6.2 — 2 December 2026
 
 Removed the `[data-dot]` colour-dot rules. The dots were dropped from the Designer markup when the bars became rings; nothing else changes.

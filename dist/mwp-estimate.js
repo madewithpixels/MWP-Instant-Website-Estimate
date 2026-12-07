@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.6.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.6.3 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.6.2';
+  window.__MWP_ESTIMATE_LOADED__ = '4.6.3';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -88,38 +88,69 @@
     n.textContent = c;
     return n;
   }
+  /* Numbers in the old text, read back from the DOM: runs of digit columns and
+     commas, left to right. Everything else (£, the dash, spaces) separates them. */
+  function oldNumbers(kids) {
+    var runs = [], run = null;
+    kids.forEach(function (n) {
+      var t = n.getAttribute('data-odo');
+      if (t === 'digit' || (t === 'char' && n.textContent === ',')) {
+        if (!run) runs.push(run = []);
+        if (t === 'digit') run.push(n);
+      } else run = null;
+    });
+    return runs;
+  }
+  /* Pairs the numbers left to right: the first number in the new text rolls from
+     the first number already on screen, the second from the second. A number with
+     no partner (a range appearing after a single figure) starts from the digits of
+     the last number on screen instead of from zero. Digits are matched from the
+     right inside each number, so a longer or shorter number keeps its columns. */
   window.__mwpOdo = function (el, txt) {
     if (!el || el.getAttribute('data-value') === txt) return;
     var first = !el.hasAttribute('data-value');
     el.setAttribute('data-value', txt);
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', txt);
-    var chars = txt.split(''), kids = [].slice.call(el.children);
+    var kids = first ? [] : [].slice.call(el.children);
     if (first) while (el.firstChild) el.removeChild(el.firstChild);
-    if (first) kids = [];
-    var k = kids.length - 1, i, node, cur, c, fresh = [];
-    for (i = chars.length - 1; i >= 0; i--, k--) {
+    var olds = oldNumbers(kids), chars = txt.split(''), next = [], fresh = [];
+    var lastVals = (olds.length ? olds[olds.length - 1] : []).map(function (n) { return n.style.getPropertyValue('--d'); });
+    var ni = -1, i, j, c, run, node;
+    /* The new text as runs: a number is a stretch of digits and commas. */
+    for (i = 0; i < chars.length;) {
       c = chars[i];
-      cur = k >= 0 ? kids[k] : null;
-      if (isDigit(c)) {
-        if (cur && cur.getAttribute('data-odo') === 'digit') {
-          cur.style.setProperty('--d', c);
-          node = cur;
+      if (!(isDigit(c) || c === ',')) { next.push(charNode(c)); i++; continue; }
+      for (j = i; j < chars.length && (isDigit(chars[j]) || chars[j] === ','); j++);
+      run = chars.slice(i, j);
+      ni++;
+      var reuse = ni < olds.length, pos = (reuse ? olds[ni].length : lastVals.length) - 1, built = [];
+      for (var m = run.length - 1; m >= 0; m--) {
+        if (run[m] === ',') { built.unshift(charNode(',')); continue; }
+        var donor = reuse && pos >= 0 ? olds[ni][pos] : null, from = !reuse && pos >= 0 ? lastVals[pos] : 0;
+        pos--;
+        if (donor) {
+          donor.style.setProperty('--d', run[m]);
+          built.unshift(donor);
         } else {
-          node = digitCol(first ? c : 0);
-          if (cur) el.replaceChild(node, cur); else el.insertBefore(node, el.firstChild);
-          if (!first) fresh.push([node, c]);
+          node = digitCol(first ? run[m] : from);
+          if (!first) fresh.push([node, run[m]]);
+          built.unshift(node);
         }
-      } else if (cur && cur.getAttribute('data-odo') === 'char') {
-        if (cur.textContent !== c) cur.textContent = c;
-        node = cur;
-      } else {
-        node = charNode(c);
-        if (cur) el.replaceChild(node, cur); else el.insertBefore(node, el.firstChild);
       }
-      node.style.setProperty('--k', chars.length - 1 - i);
+      next = next.concat(built);
+      i = j;
     }
-    while (k >= 0) el.removeChild(kids[k--]);
+    /* Keep the reused columns where they are (moving one would cancel its roll):
+       drop what is no longer needed, then slot the rest in from the right. */
+    kids.forEach(function (n) { if (next.indexOf(n) < 0 && n.parentNode === el) el.removeChild(n); });
+    var ref = null;
+    for (i = next.length - 1; i >= 0; i--) {
+      node = next[i];
+      if (node.parentNode !== el || node.nextSibling !== ref) el.insertBefore(node, ref);
+      node.style.setProperty('--k', chars.length - 1 - i);
+      ref = node;
+    }
     if (fresh.length) {
       void el.offsetWidth;
       fresh.forEach(function (f) { f[0].style.setProperty('--d', f[1]); });

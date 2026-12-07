@@ -50,8 +50,8 @@
   }
 
   #mwp-adv [data-odo='strip'] {
-    transition: transform var(--mwp-odo-dur, calc(var(--_tuning---estimate-odometer-roll-ms, 900) * 1ms)) var(--mwp-odo-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
-    transition-delay: calc(var(--k, 0) * var(--_tuning---estimate-odometer-digit-stagger-ms, 45) * 1ms);
+    transition: transform var(--mwp-odo-dur, calc(var(--_tuning---estimate-odometer-roll-ms, 450) * 1ms)) var(--mwp-odo-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+    transition-delay: calc(var(--k, 0) * var(--_tuning---estimate-odometer-digit-stagger-ms, 25) * 1ms);
   }
 
   #mwp-adv.mwp-cta-active [data-mwp='contact'] {

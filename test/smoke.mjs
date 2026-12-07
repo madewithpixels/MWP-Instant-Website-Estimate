@@ -37,6 +37,24 @@ assert.equal(fig(), '£500', 'stage 1 answer shows start figure');
 assert.equal(q('[data-mwp="est-figure"]').getAttribute('aria-label'), '£500', 'price is readable by assistive tech');
 assert.deepEqual([...q('[data-mwp="est-figure"]').querySelectorAll('[data-odo="digit"]')].map((d) => d.style.getPropertyValue('--d')), ['5', '0', '0'], 'price digits are odometer columns set to their values');
 assert.equal(q('[data-val="website"]').textContent, '£500', 'stage 1 answer shows on the Website bar straight away');
+// Odometer keeps its columns: a new price rolls from the figure on screen, not from zero
+{
+  const el = window.document.createElement('div');
+  const cols = () => [...el.querySelectorAll('[data-odo="digit"]')];
+  const vals = () => cols().map((d) => d.style.getPropertyValue('--d')).join('');
+  window.__mwpOdo(el, '£500');
+  const [c5, c0a, c0b] = cols();
+  window.__mwpOdo(el, '£500–£1,500');
+  assert.deepEqual(cols().slice(0, 3), [c5, c0a, c0b], 'single figure becomes the low end of the range (same columns)');
+  assert.equal(cols().length, 7, 'high end added as four new columns');
+  window.__mwpOdo(el, '£900–£1,200');
+  assert.equal(vals(), '900' + '1200', 'low end shorter by none, high end same length');
+  const hi = cols().slice(3);
+  window.__mwpOdo(el, '£1,150–£1,200');
+  assert.equal(cols().length, 8, 'low end gained a digit');
+  assert.deepEqual(cols().slice(4), hi, 'high end keeps its columns when the low end grows');
+}
+
 pick('project_type', 'redesign');
 assert.equal(fig(), '£0', 'deselecting stage 1 returns to £0');
 pick('project_type', 'new-site');
