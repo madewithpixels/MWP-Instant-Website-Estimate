@@ -1,13 +1,13 @@
 # Pricing model
 
-The estimate is the sum of five category ranges. Each category is `[min, max]`. The total is rounded **down** to the nearest `rounding.minDownTo` (£250) and **up** to the nearest `rounding.maxUpTo` (£500).
+The estimate is the sum of five category ranges. Each category is `[min, max]`. The total is rounded **down** to the nearest `rounding.minDownTo` (£50) and **up** to the nearest `rounding.maxUpTo` (£50). Every answer moves the total by the price on its button (v4.8.0).
 
 Prices come from two places:
 
 - **Option attributes in Webflow** for website size, brand, visual assets and individual features. To change these, edit the attribute on the option in the Designer. No release needed.
-- **`MWP_PREFS`** for the content matrix, CMS bands and the stage 1 start figure. See [configuration.md](configuration.md).
+- **`MWP_PREFS`** for the content matrix, collection price and the stage 1 start figure. See [configuration.md](configuration.md).
 
-Values below are as of 4 November 2026 (v3.0.0, set by Michael Auty). When both ends of a range are equal it's shown as a single figure, e.g. £1,000.
+Values below are as of 28 December 2026 (v4.8.0, set by Michael Auty). When both ends of a range are equal it's shown as a single figure, e.g. £1,000.
 
 ## Running figure before a size is chosen
 
@@ -64,14 +64,7 @@ Content cost depends on site size. It's only counted once a size is chosen.
 
 ## Functionality: `features` stage (multi-select)
 
-**CMS collections.** Each option with `data-cms-count="1"` (blog, portfolio, services, downloads, events, testimonials, team) adds to a count. The count then picks one band from `cmsBands`:
-
-| Collections | Range |
-| --- | --- |
-| 1 | £0–£250 |
-| 2 | £250–£500 |
-| 3 | £500–£750 |
-| 4+ | £750–£1,250 |
+**CMS collections.** Each option with `data-cms-count="1"` (blog, portfolio, services, downloads, events, testimonials, team) costs `collectionPrice`, **£0–£250**, before the size multiplier. There is no cap (v4.8.0; before that they shared a band that stopped at four).
 
 **Features.** These are summed:
 
@@ -93,7 +86,7 @@ Any `consultation` option sets the **bespoke** flag. The running estimate note t
 
 | Attribute | Effect |
 | --- | --- |
-| `data-size-scale="true"` | The option's `data-feature-min/max` are multiplied by the size figure. On a CMS option, its share of the CMS band is multiplied (the band is picked by all collections; the multiplier is `1 + (size - 1) x scaling collections / all collections`). |
+| `data-size-scale="true"` | The option's `data-feature-min/max` are multiplied by the size figure. On a CMS option, `collectionPrice` is multiplied. The result is rounded outwards to £50. |
 | `data-feature-small` / `-medium` / `-large` | A fixed price per size (min = max), instead of a range. "Not sure" and no size use the small figure. |
 
 Set in Webflow as of 1 December 2026: scaling = blog, services, portfolio, events, ecommerce, booking. Tiered = advanced forms (£350 / £500 / £750) and CRM/Email (£350 / £500 / £750). Flat = downloads, testimonials, team, social. `ai` and `bespoke` stay unpriced.
@@ -109,7 +102,6 @@ New site, small website, we have a logo, content exists and needs refining, some
 | Content (small × some) | £150–£350 |
 | Assets (some-imagery) | £150–£350 |
 | Functionality (1 CMS £0–£250, booking £500–£1,200) | £500–£1,450 |
-| **Raw total** | £1,300–£3,650 |
-| **Shown** | **£1,250–£4,000**, `content-led` |
+| **Total** | **£1,300–£3,650** |
 
 The smoke test checks this example.

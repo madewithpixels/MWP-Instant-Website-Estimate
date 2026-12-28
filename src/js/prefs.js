@@ -13,7 +13,7 @@
   'use strict';
   var DEFAULTS = {
     behaviour: { requireNext: true, autoAdvanceMs: 550, respectReducedMotion: true, previewOnHover: true, previewOnFocus: true, clearOnBack: true },
-    rounding: { minDownTo: 250, maxUpTo: 500 },
+    rounding: { minDownTo: 50, maxUpTo: 50 },
     /* Running figure shown once a stage-1 answer is picked, before stage 2 prices the build. */
     startFigure: 500,
     /* What each answer costs, shown at the right of its row on desktop (992px and up). */
@@ -43,12 +43,8 @@
     /* Features marked data-size-scale are multiplied by the website size chosen at stage 2.
        "Not sure" and no size use 1. Forms and CRM use fixed per-size prices (data-feature-small/-medium/-large) instead. */
     featureSizeScale: { small: 1, medium: 1.25, large: 1.5, notsure: 1 },
-    cmsBands: [
-      { upTo: 1, range: [0, 250] },
-      { upTo: 2, range: [250, 500] },
-      { upTo: 3, range: [500, 750] },
-      { upTo: 99, range: [750, 1250] },
-    ],
+    /* Each collection feature (blog, portfolio, team …) costs this, before featureSizeScale. */
+    collectionPrice: [0, 250],
     bespokeNote: 'Your project includes bespoke functionality, so part of the estimate needs a short discovery conversation before it can be priced accurately.',
     stageLabels: ['Your project', 'Your website', 'Your brand', 'Your content', 'Your visual assets', 'Your features'],
     /* Side panel while the questions are being answered. */

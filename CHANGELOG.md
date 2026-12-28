@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.8.0 — 28 December 2026
+
+Each answer moves the total by the price on its button. **Changes what the tool quotes.**
+
+- The total is rounded to £50 at both ends (was £250 down, £500 up). Page override: `rounding`.
+- Collections (blog, portfolio, services, downloads, events, testimonials, team) each cost £0–£250 before the website size multiplier. Before, they shared a band picked by count that stopped at four, so later picks added nothing. `cmsBands` is replaced by `collectionPrice`.
+- Each feature is rounded outwards to £50 before it is added, so the total uses the figure shown.
+- The Functionality ring's full scale follows the new collection prices.
+
 ## v4.7.0 — 28 December 2026
 
 Each answer shows what it costs, at the right of its row. Desktop only (992px and up).

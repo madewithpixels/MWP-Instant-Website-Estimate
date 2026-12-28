@@ -112,19 +112,19 @@ assert.ok(Number(q('[data-f="estimate_min"]').value) > 0, 'estimate_min filled')
 assert.ok(!R.querySelector('[data-f="result_type"]'), 'no result_type field any more');
 // Features follow the website size (v4.1.0)
 const est = () => [Number(q('[data-f="estimate_min"]').value), Number(q('[data-f="estimate_max"]').value)];
-assert.deepEqual(est(), [1250, 4000], 'small: unchanged by the size multiplier (blog + booking)');
+assert.deepEqual(est(), [1300, 3650], 'small: unchanged by the size multiplier (blog + booking)');
 pick('website_size', 'large');
-assert.deepEqual(est(), [4250, 9000], 'large: blog band x1.5 and booking x1.5');
+assert.deepEqual(est(), [4400, 8550], 'large: blog x1.5 and booking x1.5');
 pick('features', 'crm');
-assert.deepEqual(est(), [5000, 9500], 'large: CRM is a fixed 750');
+assert.deepEqual(est(), [5150, 9300], 'large: CRM is a fixed 750');
 pick('features', 'team');
-assert.deepEqual(est(), [5250, 10000], 'large: CMS band picked by all collections, only the scaling share multiplied (x1.25)');
+assert.deepEqual(est(), [5150, 9550], 'large: a second collection adds its own price, unscaled');
 pick('website_size', 'medium');
-assert.deepEqual(est(), [2750, 6500], 'medium: x1.25 on booking, CMS band x1.125 (1 of 2 collections scales), CRM 500');
+assert.deepEqual(est(), [2600, 6450], 'medium: x1.25 on booking and blog, team unscaled, CRM 500');
 pick('website_size', 'notsure');
-assert.deepEqual(est(), [2250, 4000], '"Not sure": no multiplier and the small CRM tier (350)');
+assert.deepEqual(est(), [2150, 3750], '"Not sure": no multiplier and the small CRM tier (350)');
 pick('features', 'team'); pick('features', 'crm'); pick('website_size', 'small');
-assert.deepEqual(est(), [1250, 4000], 'back to the small baseline');
+assert.deepEqual(est(), [1300, 3650], 'back to the small baseline');
 // Submit: invalid form does not submit, valid form does
 let submitted = 0;
 q('#cf').addEventListener('submit', (e) => { e.preventDefault(); submitted++; });
@@ -256,6 +256,17 @@ await tick();
   assert.equal(price('booking'), '+£600–£1,500', 'scaled feature, rounded outwards');
   assert.equal(price('crm'), '+£500', 'per-size price');
   assert.equal(price('ai'), 'Let’s talk');
+  // Every pick moves the total by exactly the price on its button, at every size, in any number
+  const nums = (t) => { const n = (t.match(/\d[\d,]*/g) || []).map((x) => +x.replace(/,/g, '')); return n.length ? (/^Up to/.test(t) ? [0, n[0]] : [n[0], n[n.length - 1]]) : [0, 0]; };
+  const total = () => nums(w7.document.querySelector('[data-mwp="est-figure"]').getAttribute('data-value'));
+  const step = (id, why) => { const a = total(); opt(id).click(); const b = total(), p = nums(price(id)); assert.deepEqual([b[0] - a[0], b[1] - a[1]], p, `${why}: ${id} adds ${price(id)}`); };
+  for (const size of ['small', 'medium', 'large', 'notsure']) {
+    while (w7.document.querySelector('[data-stage="project_type"]').getAttribute('data-active') !== 'true') w7.document.querySelector('[data-mwp="back"]').click();
+    go('new-site'); go(size);
+    for (const id of ['brand-help', 'help', 'little']) { step(id, size); w7.document.querySelector('[data-mwp="next"]').click(); }
+    const ids = [...w7.document.querySelectorAll('[data-stage="features"] [data-answer-id]')].map((e) => e.getAttribute('data-answer-id'));
+    ids.forEach((id) => step(id, size));
+  }
   assert.equal(w7.document.querySelectorAll('[data-answer-id="blog"] [data-mwp="opt-price"]').length, 1, 'one price per answer');
 }
 console.log('smoke: all checks passed');

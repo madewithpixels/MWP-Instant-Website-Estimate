@@ -94,6 +94,19 @@
   /* Running figure starts at £0; any stage-1 answer puts P.startFigure (default £500)
      on the Website bar until stage 2 prices the build. Totals from stage 2 on are unaffected. */
   var START = P.startFigure != null ? P.startFigure : 500;
+  /* What one feature costs at a website size, rounded outwards to £50. Collections
+     (data-cms-count) use P.collectionPrice each; options marked data-size-scale are
+     multiplied by P.featureSizeScale[size]; options with data-feature-small/-medium/-large
+     are fixed per-size prices. No size yet, or "Not sure", uses the small figures. */
+  function featurePrice(d, size) {
+    var STEP = 50, tier = d[size === 'medium' ? 'tierMedium' : size === 'large' ? 'tierLarge' : 'tierSmall'];
+    if (tier != null) return [tier, tier];
+    var k = d.sizeScale ? (P.featureSizeScale && P.featureSizeScale[size]) || 1 : 1,
+      n = d.cmsCount || 0,
+      lo = n * P.collectionPrice[0] + (d.featureMin || 0),
+      hi = n * P.collectionPrice[1] + (d.featureMax || 0);
+    return [Math.floor((lo * k) / STEP) * STEP, Math.ceil((hi * k) / STEP) * STEP];
+  }
   function compute(s) {
     var cat = { website: [0, 0], brand: [0, 0], content: [0, 0], assets: [0, 0], func: [0, 0] },
       tags = [],
@@ -118,43 +131,18 @@
       var a = optData('visual_assets', s.visual_assets).data;
       cat.assets = [a.assetMin || 0, a.assetMax || 0];
     }
-    /* Features follow the website size: options marked data-size-scale are multiplied by
-       P.featureSizeScale[size]; options with data-feature-small/-medium/-large are fixed
-       per-size prices instead. No size yet, or "Not sure", uses the small figures. */
-    var sizeKey = s.website_size === 'medium' || s.website_size === 'large' ? s.website_size : 'small',
-      mult = (P.featureSizeScale && P.featureSizeScale[s.website_size]) || 1,
-      cms = 0,
-      cmsScaling = 0,
-      fMin = 0,
+    /* Every feature adds the price on its button (featurePrice), so the total always
+       moves by the figure shown. */
+    var fMin = 0,
       fMax = 0;
     (s.features || []).forEach(function (fid) {
       var o = optData('features', fid),
-        d = o.data || {},
-        tier = d[sizeKey === 'small' ? 'tierSmall' : sizeKey === 'medium' ? 'tierMedium' : 'tierLarge'];
-      if (d.cmsCount) {
-        cms += d.cmsCount;
-        if (d.sizeScale) cmsScaling += d.cmsCount;
-      }
-      if (tier != null) {
-        fMin += tier;
-        fMax += tier;
-      } else {
-        var k = d.sizeScale ? mult : 1;
-        if (d.featureMin) fMin += d.featureMin * k;
-        if (d.featureMax) fMax += d.featureMax * k;
-      }
-      if (d.complexity === 'consultation') consult = true;
+        fp = featurePrice(o.data || {}, s.website_size);
+      fMin += fp[0];
+      fMax += fp[1];
+      if ((o.data || {}).complexity === 'consultation') consult = true;
       tags = tags.concat(o.tags || []);
     });
-    if (cms > 0) {
-      var band = P.cmsBands.filter(function (x) {
-        return cms <= x.upTo;
-      })[0].range;
-      /* the band is picked by all collections; only the share that scales gets the size multiplier */
-      var bk = 1 + (mult - 1) * (cmsScaling / cms);
-      fMin += band[0] * bk;
-      fMax += band[1] * bk;
-    }
     cat.func = [fMin, fMax];
     var tMin = 0,
       tMax = 0;
@@ -166,7 +154,7 @@
   }
   function autoScale() {
     var TOPMULT = Math.max.apply(null, [1].concat(Object.keys(P.featureSizeScale || {}).map(function (k) { return P.featureSizeScale[k]; })));
-    var sc = {};
+    var sc = {}, coll = 0;
     P.categories.forEach(function (c) {
       sc[c.key] = 0;
     });
@@ -177,6 +165,7 @@
         if ('brandMax' in d) sc.brand = Math.max(sc.brand, d.brandMax);
         if ('assetMax' in d) sc.assets = Math.max(sc.assets, d.assetMax);
         if ('featureMax' in d) sc._feat = Math.max(sc._feat || 0, d.featureMax * (d.sizeScale ? TOPMULT : 1));
+        if (d.cmsCount) coll += featurePrice(d, 'large')[1];
         ['tierSmall', 'tierMedium', 'tierLarge'].forEach(function (t) {
           if (t in d) sc._feat = Math.max(sc._feat || 0, d[t]);
         });
@@ -187,7 +176,7 @@
         sc.content = Math.max(sc.content, P.contentMatrix[z][k][1]);
       });
     });
-    sc.func = P.cmsBands[P.cmsBands.length - 1].range[1] * TOPMULT + (sc._feat || 0);
+    sc.func = coll + (sc._feat || 0);
     delete sc._feat;
     return sc;
   }
@@ -248,27 +237,17 @@
     });
   }
   /* What each answer costs, at the right of its row (desktop only, see prices.css). Follows the
-     website size chosen. Collections share a price band, so they show "Up to" the
-     price of one. Stage 1 has no prices. */
+     website size chosen. A price that can be nothing shows as "Up to". Stage 1 has no prices. */
   function priceText(stage, o) {
-    var L = P.priceLabels, d = o.data, size = sel.website_size, STEP = 50;
-    var down = function (n) { return Math.floor(n / STEP) * STEP; }, up = function (n) { return Math.ceil(n / STEP) * STEP; };
-    var add = function (a, b) { return b > 0 ? '+' + range(down(a), up(b)) : L.none; };
+    var L = P.priceLabels, d = o.data, size = sel.website_size;
+    var add = function (p) { return p[1] <= 0 ? L.none : p[0] <= 0 ? L.upTo + ' ' + money(p[1]) : '+' + range(p[0], p[1]); };
     if (stage === 'website_size') return range(d.baseMin || 0, d.baseMax || 0);
-    if (stage === 'brand_state') return add(d.brandMin || 0, d.brandMax || 0);
-    if (stage === 'visual_assets') return add(d.assetMin || 0, d.assetMax || 0);
+    if (stage === 'brand_state') return add([d.brandMin || 0, d.brandMax || 0]);
+    if (stage === 'visual_assets') return add([d.assetMin || 0, d.assetMax || 0]);
     if (stage === 'content_state') {
-      var c = (P.contentMatrix[size] || P.contentMatrix.notsure)[o.id] || [0, 0];
-      return add(c[0], c[1]);
+      return add((P.contentMatrix[size] || P.contentMatrix.notsure)[o.id] || [0, 0]);
     }
-    if (stage === 'features') {
-      if (d.complexity === 'consultation') return L.consult;
-      var k = d.sizeScale ? (P.featureSizeScale && P.featureSizeScale[size]) || 1 : 1;
-      if (d.cmsCount) return L.upTo + ' ' + money(up(P.cmsBands[0].range[1] * k));
-      var tier = d[size === 'medium' ? 'tierMedium' : size === 'large' ? 'tierLarge' : 'tierSmall'];
-      if (tier != null) return add(tier, tier);
-      return add((d.featureMin || 0) * k, (d.featureMax || 0) * k);
-    }
+    if (stage === 'features') return d.complexity === 'consultation' ? L.consult : add(featurePrice(d, size));
     return '';
   }
   function paintPrices() {

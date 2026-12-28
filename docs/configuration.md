@@ -10,7 +10,7 @@ Defaults ship in the bundle (`src/js/prefs.js`). A page can override any **top-l
 </script>
 ```
 
-The merge is **shallow**: `Object.assign(defaults, yourPrefs)`. If you override a key that holds an object or array (`contentMatrix`, `cmsBands` and so on), pass the **whole** value, because it replaces the default completely.
+The merge is **shallow**: `Object.assign(defaults, yourPrefs)`. If you override a key that holds an object or array (`contentMatrix`, `collectionPrice` and so on), pass the **whole** value, because it replaces the default completely.
 
 Use page overrides for quick tweaks and testing. When a change should stick, update `prefs.js` and cut a release.
 
@@ -23,7 +23,7 @@ Use page overrides for quick tweaks and testing. When a change should stick, upd
 | `behaviour.previewOnHover` / `previewOnFocus` | `true` | Preview bars and figure on hover or keyboard focus. |
 | `behaviour.clearOnBack` | `true` | Going Back clears answers from that stage onward. |
 | `behaviour.respectReducedMotion` | `true` | Reserved. Reduced motion is handled in CSS. |
-| `rounding.minDownTo` / `maxUpTo` | `250` / `500` | Rounding for the total range. |
+| `rounding.minDownTo` / `maxUpTo` | `50` / `50` | Rounding for the total range. |
 | `startFigure` | `500` | Figure shown after a stage 1 answer, before a size is chosen. |
 | `showPrices` | `true` | Shows what each answer costs at the right of its row, on desktop (992px and up). |
 | `priceLabels` | `{ none: 'No extra cost', upTo: 'Up to', consult: 'Let’s talk' }` | Wording for those prices. Pass all three. |
@@ -33,7 +33,7 @@ Use page overrides for quick tweaks and testing. When a change should stick, upd
 | `currency.symbol` / `locale` | `'£'` / `'en-GB'` | Money formatting. |
 | `categories` | 5 entries | Keys and labels for the bars and drivers. The keys must stay `website`, `brand`, `content`, `assets`, `func`. |
 | `contentMatrix` | see [pricing](pricing-model.md) | Content cost by size × content state. |
-| `cmsBands` | see [pricing](pricing-model.md) | CMS collection count → range. |
+| `collectionPrice` | `[0, 250]` | What each collection feature costs, before the size multiplier. |
 | `bespokeNote` | copy | Note shown under the running figure when a consultation feature is selected. |
 | `stageLabels` | 6 labels | "Step n of 6 — label". |
 | `stageGraph.heading` / `.sub` | copy | Graph heading and sub while the questions are being answered. |
