@@ -1,95 +1,65 @@
-/* MWP Estimate — odometer.
- * Writes a price into an element as rolling digits: each digit sits on a 0-9
- * strip that slides to its new value (the roll is CSS, in motion.css). Digits
- * are matched from the right, so £900 -> £1,200 rolls the shared columns and
- * the new one rolls in. The text itself is kept in data-value (the engine and
- * the bar read it there) and on the element's aria-label.
+/* MWP Estimate — price counter.
+ * Counts a price from the figure on screen to the new one: £500 -> £1,000 passes
+ * through the values in between, never back through zero. Low and high figures
+ * count separately. A range appearing after a single figure opens out from that
+ * figure, and closes back onto it. A new price arriving mid-count carries on from
+ * whatever is showing. The final text is kept in data-value (the engine and the
+ * bar read it there) and on the element's aria-label.
  */
 (function () {
   'use strict';
-  var STRIP = '0123456789'.split('').map(function (d) { return '<span>' + d + '</span>'; }).join('');
-  function isDigit(c) { return c >= '0' && c <= '9'; }
-  function digitCol(d) {
-    var col = document.createElement('span');
-    col.setAttribute('data-odo', 'digit');
-    col.setAttribute('aria-hidden', 'true');
-    col.innerHTML = '<span data-odo="strip">' + STRIP + '</span>';
-    col.style.setProperty('--d', d);
-    return col;
+  var STEP = 10; /* pounds: keeps the last digit still while counting */
+  var NUM = /\d[\d,]*/g;
+  function numbers(txt) {
+    return (txt.match(NUM) || []).map(function (n) { return +n.replace(/,/g, ''); });
   }
-  function charNode(c) {
-    var n = document.createElement('span');
-    n.setAttribute('data-odo', 'char');
-    n.setAttribute('aria-hidden', 'true');
-    n.textContent = c;
-    return n;
-  }
-  /* Numbers in the old text, read back from the DOM: runs of digit columns and
-     commas, left to right. Everything else (£, the dash, spaces) separates them. */
-  function oldNumbers(kids) {
-    var runs = [], run = null;
-    kids.forEach(function (n) {
-      var t = n.getAttribute('data-odo');
-      if (t === 'digit' || (t === 'char' && n.textContent === ',')) {
-        if (!run) runs.push(run = []);
-        if (t === 'digit') run.push(n);
-      } else run = null;
+  function fill(tpl, vals) {
+    var i = 0;
+    return tpl.replace(NUM, function () {
+      return String(Math.round(vals[i++] / STEP) * STEP).replace(/\B(?=(\d{3})+$)/g, ',');
     });
-    return runs;
   }
-  /* Pairs the numbers left to right: the first number in the new text rolls from
-     the first number already on screen, the second from the second. A number with
-     no partner (a range appearing after a single figure) starts from the digits of
-     the last number on screen instead of from zero. Digits are matched from the
-     right inside each number, so a longer or shorter number keeps its columns. */
+  /* --mwp-odo-dur (a css time) wins, then the Webflow Tuning variable (ms), then 450 */
+  function duration(el) {
+    if (!window.requestAnimationFrame) return 0;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    var cs = window.getComputedStyle(el), own = cs.getPropertyValue('--mwp-odo-dur').trim(), n = parseFloat(own);
+    if (!isNaN(n)) return /ms$/.test(own) ? n : n * 1000;
+    n = parseFloat(cs.getPropertyValue('--_tuning---estimate-odometer-roll-ms'));
+    return isNaN(n) ? 450 : n;
+  }
   window.__mwpOdo = function (el, txt) {
     if (!el || el.getAttribute('data-value') === txt) return;
-    var first = !el.hasAttribute('data-value');
+    var st = el.__mwpOdo;
     el.setAttribute('data-value', txt);
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', txt);
-    var kids = first ? [] : [].slice.call(el.children);
-    if (first) while (el.firstChild) el.removeChild(el.firstChild);
-    var olds = oldNumbers(kids), chars = txt.split(''), next = [], fresh = [];
-    var lastVals = (olds.length ? olds[olds.length - 1] : []).map(function (n) { return n.style.getPropertyValue('--d'); });
-    var ni = -1, i, j, c, run, node;
-    /* The new text as runs: a number is a stretch of digits and commas. */
-    for (i = 0; i < chars.length;) {
-      c = chars[i];
-      if (!(isDigit(c) || c === ',')) { next.push(charNode(c)); i++; continue; }
-      for (j = i; j < chars.length && (isDigit(chars[j]) || chars[j] === ','); j++);
-      run = chars.slice(i, j);
-      ni++;
-      var reuse = ni < olds.length, pos = (reuse ? olds[ni].length : lastVals.length) - 1, built = [];
-      for (var m = run.length - 1; m >= 0; m--) {
-        if (run[m] === ',') { built.unshift(charNode(',')); continue; }
-        var donor = reuse && pos >= 0 ? olds[ni][pos] : null, from = !reuse && pos >= 0 ? lastVals[pos] : 0;
-        pos--;
-        if (donor) {
-          donor.style.setProperty('--d', run[m]);
-          built.unshift(donor);
-        } else {
-          node = digitCol(first ? run[m] : from);
-          if (!first) fresh.push([node, run[m]]);
-          built.unshift(node);
-        }
-      }
-      next = next.concat(built);
-      i = j;
+    if (!st) {
+      el.textContent = '';
+      st = el.__mwpOdo = { node: document.createElement('span'), vals: [], tpl: '', raf: 0 };
+      st.node.setAttribute('data-odo', 'text');
+      st.node.setAttribute('aria-hidden', 'true');
+      el.appendChild(st.node);
     }
-    /* Keep the reused columns where they are (moving one would cancel its roll):
-       drop what is no longer needed, then slot the rest in from the right. */
-    kids.forEach(function (n) { if (next.indexOf(n) < 0 && n.parentNode === el) el.removeChild(n); });
-    var ref = null;
-    for (i = next.length - 1; i >= 0; i--) {
-      node = next[i];
-      if (node.parentNode !== el || node.nextSibling !== ref) el.insertBefore(node, ref);
-      node.style.setProperty('--k', chars.length - 1 - i);
-      ref = node;
-    }
-    if (fresh.length) {
-      void el.offsetWidth;
-      fresh.forEach(function (f) { f[0].style.setProperty('--d', f[1]); });
-    }
+    function show(t) { if (st.node.textContent !== t) st.node.textContent = t; }
+    if (st.raf) window.cancelAnimationFrame(st.raf);
+    st.raf = 0;
+    var to = numbers(txt), from = st.vals.slice(), dur = from.length && to.length ? duration(el) : 0;
+    function finish() { st.raf = 0; st.vals = numbers(txt); st.tpl = txt; show(txt); }
+    if (!(dur > 0)) return finish();
+    /* Same count of figures on both sides: the missing one sits on its neighbour */
+    var tpl = to.length >= from.length ? txt : st.tpl;
+    while (from.length < to.length) from.push(from[from.length - 1]);
+    while (to.length < from.length) to.push(to[to.length - 1]);
+    var t0 = null;
+    st.raf = window.requestAnimationFrame(function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      if (p >= 1) return finish();
+      st.vals = from.map(function (v, i) { return v + (to[i] - v) * e; });
+      st.tpl = tpl;
+      show(fill(tpl, st.vals));
+      st.raf = window.requestAnimationFrame(step);
+    });
   };
 })();

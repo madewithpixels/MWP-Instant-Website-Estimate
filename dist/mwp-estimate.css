@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.6.3 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.6.4 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -332,8 +332,8 @@
 
 /* MWP Estimate — motion.
  * Steps slide in (from the right going forward, from the left going back), options
- * rise in one after another, a selected option settles, the price rolls like an
- * odometer when it changes, and at the end the form and phone / email row drop in while the summary
+ * rise in one after another, a selected option settles, the price counts
+ * from the old figure to the new one (odometer.js), and at the end the form and phone / email row drop in while the summary
  * glides down (that glide is in engine.js). Only runs when the visitor hasn't asked
  * for reduced motion.
  * Tune on the widget: --mwp-dur, --mwp-ease, --mwp-shift (step slide, px),
@@ -348,21 +348,14 @@
 @keyframes mwp-settle { 0% { transform: scale(0.975); } 60% { transform: scale(1.012); } 100% { transform: none; } }
 @keyframes mwp-drop { from { opacity: 0; transform: translateY(-16px); } }
 
-/* Odometer price: each digit is a window one line tall onto a 0-9 strip. */
-#mwp-adv [data-odo='digit'] {
+/* Price counter (odometer.js): equal-width digits, so the figure stays steady while it counts. */
+#mwp-adv [data-odo='text'] {
   display: inline-block;
-  height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em));
+  min-height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em));
   line-height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em));
-  overflow: hidden;
   vertical-align: top;
   font-variant-numeric: tabular-nums;
 }
-#mwp-adv [data-odo='strip'] {
-  display: block;
-  transform: translateY(calc(var(--d, 0) * var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em)) * -1));
-}
-#mwp-adv [data-odo='strip'] > span { display: block; height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em)); }
-#mwp-adv [data-odo='char'] { display: inline-block; height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em)); line-height: var(--mwp-odo-h, calc(var(--_tuning---estimate-odometer-digit-height-em, 1.15) * 1em)); vertical-align: top; white-space: pre; }
 
 @media (prefers-reduced-motion: no-preference) {
   #mwp-adv [data-stage][data-active='true'] {
@@ -379,11 +372,6 @@
       mwp-rise calc(var(--_tuning---estimate-option-rise-ms, 400) * 1ms) var(--mwp-ease, cubic-bezier(0.22, 0.61, 0.36, 1)) backwards,
       mwp-settle 0.3s ease-out;
     animation-delay: calc(min(var(--i, 0), var(--_tuning---estimate-option-stagger-limit, 8)) * var(--_tuning---estimate-option-stagger-ms, 50) * 1ms + var(--_tuning---estimate-option-delay-ms, 90) * 1ms), 0s;
-  }
-
-  #mwp-adv [data-odo='strip'] {
-    transition: transform var(--mwp-odo-dur, calc(var(--_tuning---estimate-odometer-roll-ms, 450) * 1ms)) var(--mwp-odo-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
-    transition-delay: calc(var(--k, 0) * var(--_tuning---estimate-odometer-digit-stagger-ms, 25) * 1ms);
   }
 
   #mwp-adv.mwp-cta-active [data-mwp='contact'] {

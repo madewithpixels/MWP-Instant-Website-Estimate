@@ -35,24 +35,51 @@ assert.equal(q('[data-stage="project_type"]').getAttribute('data-active'), 'true
 pick('project_type', 'redesign');
 assert.equal(fig(), '£500', 'stage 1 answer shows start figure');
 assert.equal(q('[data-mwp="est-figure"]').getAttribute('aria-label'), '£500', 'price is readable by assistive tech');
-assert.deepEqual([...q('[data-mwp="est-figure"]').querySelectorAll('[data-odo="digit"]')].map((d) => d.style.getPropertyValue('--d')), ['5', '0', '0'], 'price digits are odometer columns set to their values');
+assert.equal(q('[data-mwp="est-figure"]').textContent, '£500', 'price is written as text');
 assert.equal(q('[data-val="website"]').textContent, '£500', 'stage 1 answer shows on the Website bar straight away');
-// Odometer keeps its columns: a new price rolls from the figure on screen, not from zero
+// Price counter: every frame sits between the figure on screen and the new one, never back at zero
 {
+  let now = 0, queue = new Map(), ids = 0;
+  window.requestAnimationFrame = (f) => (queue.set(++ids, f), ids);
+  window.cancelAnimationFrame = (id) => queue.delete(id);
+  const frame = () => { now += 16; const q0 = [...queue.values()]; queue.clear(); q0.forEach((f) => f(now)); };
   const el = window.document.createElement('div');
-  const cols = () => [...el.querySelectorAll('[data-odo="digit"]')];
-  const vals = () => cols().map((d) => d.style.getPropertyValue('--d')).join('');
-  window.__mwpOdo(el, '£500');
-  const [c5, c0a, c0b] = cols();
-  window.__mwpOdo(el, '£500–£1,500');
-  assert.deepEqual(cols().slice(0, 3), [c5, c0a, c0b], 'single figure becomes the low end of the range (same columns)');
-  assert.equal(cols().length, 7, 'high end added as four new columns');
-  window.__mwpOdo(el, '£900–£1,200');
-  assert.equal(vals(), '900' + '1200', 'low end shorter by none, high end same length');
-  const hi = cols().slice(3);
-  window.__mwpOdo(el, '£1,150–£1,200');
-  assert.equal(cols().length, 8, 'low end gained a digit');
-  assert.deepEqual(cols().slice(4), hi, 'high end keeps its columns when the low end grows');
+  const set = (t) => window.__mwpOdo(el, t);
+  const nums = () => el.textContent.match(/[\d,]+/g).map((n) => +n.replace(/,/g, ''));
+  const run = () => { const seen = []; while (queue.size) { frame(); seen.push(nums()); } return seen; };
+  const inside = (seen, i, a, b, msg) => {
+    assert.ok(seen.length > 10, msg + ': animates');
+    seen.forEach((v, k) => {
+      assert.ok(v[i] >= Math.min(a, b) && v[i] <= Math.max(a, b), `${msg}: ${v[i]} is between ${a} and ${b}`);
+      if (k) assert.ok((v[i] - seen[k - 1][i]) * (b - a) >= 0, msg + ': only moves towards the new figure');
+    });
+  };
+  set('£500');
+  assert.equal(el.textContent, '£500', 'first figure is written straight away');
+  set('£500–£1,500');
+  let seen = run();
+  inside(seen, 1, 500, 1500, 'range opens from the single figure');
+  assert.equal(el.textContent, '£500–£1,500');
+  set('£1,000–£3,000');
+  seen = run();
+  inside(seen, 0, 500, 1000, 'low figure gains a digit');
+  inside(seen, 1, 1500, 3000, 'high figure');
+  // Moving between options: back to the committed price and on to another in the same moment
+  set('£500'); set('£3,000–£5,000');
+  seen = run();
+  inside(seen, 0, 1000, 3000, 'option to option, low');
+  inside(seen, 1, 3000, 5000, 'option to option, high');
+  // Interrupted part-way: carries on from what is showing
+  set('£1,000–£3,000'); for (let i = 0; i < 8; i++) frame();
+  const mid = nums();
+  set('£3,000–£5,000');
+  seen = run();
+  inside(seen, 0, mid[0], 3000, 'interrupted count');
+  set('£500');
+  seen = run();
+  inside(seen, 0, 3000, 500, 'range closes to a single figure');
+  assert.equal(el.textContent, '£500', 'ends as a single figure');
+  delete window.requestAnimationFrame;
 }
 
 pick('project_type', 'redesign');

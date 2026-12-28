@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.6.4 — 28 December 2026
+
+The price counts from the figure on screen to the new one.
+
+- Replaces the digit-by-digit roll. Digits rolled independently, so £500 to £1,000 passed through "£0,500", and moving between options rebuilt the high figure from "£0,500" each time. Now the low and high figures each count straight from old to new in £10 steps.
+- A range opens out from the single figure before it and closes back onto it. A change part-way through carries on from what is showing.
+- "Estimate Odometer Roll ms" still sets the time (450 ms default), as does `--mwp-odo-dur`. "Estimate Odometer Digit Stagger ms" and `--mwp-odo-ease` no longer do anything.
+
 ## v4.6.3 — 7 December 2026
 
 Odometer: quicker, and it rolls from the price on screen.
