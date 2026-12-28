@@ -25,6 +25,8 @@ Use page overrides for quick tweaks and testing. When a change should stick, upd
 | `behaviour.respectReducedMotion` | `true` | Reserved. Reduced motion is handled in CSS. |
 | `rounding.minDownTo` / `maxUpTo` | `250` / `500` | Rounding for the total range. |
 | `startFigure` | `500` | Figure shown after a stage 1 answer, before a size is chosen. |
+| `showPrices` | `true` | Shows what each answer costs at the right of its row, on desktop (992px and up). |
+| `priceLabels` | `{ none: 'No extra cost', upTo: 'Up to', consult: 'Let’s talk' }` | Wording for those prices. Pass all three. |
 | `scrollOnNext` | `'(max-width: 991px), (max-height: 800px)'` | Media query. When it matches (tablet, mobile, short screens), moving to the next stage scrolls the progress bar to the top of the viewport, below the navbar. Set `'none'` to turn it off. |
 | `hideBackOnLast` | `false` | `true` hides the page's Back button on the last stage. The bar's Back (tablet and mobile) still works. |
 | `graphScale` | `null` | `null` = each bar's 100% is that category's highest possible max. Or pass `{ website: 8000, … }`. |

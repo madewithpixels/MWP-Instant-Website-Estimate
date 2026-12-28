@@ -230,4 +230,32 @@ await tick();
   assert.ok(!q6('[data-mwp="graph-col"]').classList.contains('is-open'), 'the figure closes the sheet on the contact stage');
   assert.ok(!q6('[data-mwp="bar"]').classList.contains('is-sheet-open'), 'bar button returns once the sheet closes');
 }
+// Prices on the answers
+{
+  const d7 = new JSDOM(`<!doctype html><body>${readFileSync('test/fixture.html', 'utf8')}</body>`, { runScripts: 'outside-only' });
+  const w7 = d7.window;
+  w7.matchMedia = () => ({ matches: false });
+  w7.HTMLElement.prototype.scrollIntoView = function () {};
+  w7.scrollTo = function () {};
+  w7.eval(readFileSync(process.argv[2] || 'dist/mwp-estimate.js', 'utf8'));
+  if (w7.document.readyState === 'loading') await new Promise((r) => w7.document.addEventListener('DOMContentLoaded', r));
+  const opt = (id) => w7.document.querySelector(`[data-answer-id="${id}"]`);
+  const price = (id) => { const e = opt(id).querySelector('[data-mwp="opt-price"]'); return e && e.textContent; };
+  const go = (id) => { opt(id).click(); w7.document.querySelector('[data-mwp="next"]').click(); };
+  assert.equal(price('new-site'), null, 'step 1 has no prices');
+  assert.equal(price('medium'), '£1,000–£3,000', 'website size shows its range');
+  assert.equal(price('notsure'), '£1,000', 'single figure when both ends match');
+  assert.equal(price('established'), 'No extra cost');
+  assert.equal(price('brand-help'), '+£150–£300');
+  assert.equal(price('blog'), 'Up to £250', 'small size until one is chosen');
+  go('new-site'); go('medium');
+  assert.equal(price('help'), '+£500–£1,000', 'content follows the website size');
+  assert.equal(price('everything'), 'No extra cost');
+  assert.equal(price('blog'), 'Up to £350', 'scaled collection, rounded up');
+  assert.equal(price('team'), 'Up to £250', 'collection that does not scale');
+  assert.equal(price('booking'), '+£600–£1,500', 'scaled feature, rounded outwards');
+  assert.equal(price('crm'), '+£500', 'per-size price');
+  assert.equal(price('ai'), 'Let’s talk');
+  assert.equal(w7.document.querySelectorAll('[data-answer-id="blog"] [data-mwp="opt-price"]').length, 1, 'one price per answer');
+}
 console.log('smoke: all checks passed');

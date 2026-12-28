@@ -85,6 +85,10 @@ Hidden `<input data-f="…">` fields inside the contact form carry the answers i
 
 `.mwp-cta-active` (on `#mwp-adv` from the last stage), `.is-selected`, `.is-done`, `.is-current`, `.is-preview`, `.is-open`.
 
+## Elements the scripts add to options
+
+`[data-mwp="opt-price"]` inside each `[data-answer-id]` from step 2 on: what that answer costs (desktop only). `.is-none` when it costs nothing. The option must be a grid with the radio in column 1 and the text in column 2.
+
 ## Motion hooks
 
 `motion.css` and `engine.js` set: `data-dir` (`fwd` / `back`) on the widget, `--i` on each `[data-answer-id]`, `est-figure` (and the bar's copy) counts from the old price to the new one: `data-value` holds the text, `aria-label` too. Nothing is needed in Webflow. Variables on the widget: `--mwp-dur`, `--mwp-ease`, `--mwp-shift`, `--mwp-rise`, (each defaults to a Webflow Tuning variable called "Estimate …", css name `--_tuning---estimate-…`), and for the price `--mwp-odo-dur`, `--mwp-odo-h` (digit window height, default 1.15em).

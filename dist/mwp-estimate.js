@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.6.4 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.7.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.6.4';
+  window.__MWP_ESTIMATE_LOADED__ = '4.7.0';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -23,6 +23,9 @@
     rounding: { minDownTo: 250, maxUpTo: 500 },
     /* Running figure shown once a stage-1 answer is picked, before stage 2 prices the build. */
     startFigure: 500,
+    /* What each answer costs, shown at the right of its row on desktop (992px and up). */
+    showPrices: true,
+    priceLabels: { none: 'No extra cost', upTo: 'Up to', consult: 'Let’s talk' },
     /* true = hide the page's Back button on the last stage (the bar's Back still works). */
     hideBackOnLast: false,
     /* Screens where Next scrolls the progress bar to the top (next-top.js). */
@@ -378,7 +381,48 @@
       }
     });
   }
+  /* What each answer costs, at the right of its row (desktop only, see prices.css). Follows the
+     website size chosen. Collections share a price band, so they show "Up to" the
+     price of one. Stage 1 has no prices. */
+  function priceText(stage, o) {
+    var L = P.priceLabels, d = o.data, size = sel.website_size, STEP = 50;
+    var down = function (n) { return Math.floor(n / STEP) * STEP; }, up = function (n) { return Math.ceil(n / STEP) * STEP; };
+    var add = function (a, b) { return b > 0 ? '+' + range(down(a), up(b)) : L.none; };
+    if (stage === 'website_size') return range(d.baseMin || 0, d.baseMax || 0);
+    if (stage === 'brand_state') return add(d.brandMin || 0, d.brandMax || 0);
+    if (stage === 'visual_assets') return add(d.assetMin || 0, d.assetMax || 0);
+    if (stage === 'content_state') {
+      var c = (P.contentMatrix[size] || P.contentMatrix.notsure)[o.id] || [0, 0];
+      return add(c[0], c[1]);
+    }
+    if (stage === 'features') {
+      if (d.complexity === 'consultation') return L.consult;
+      var k = d.sizeScale ? (P.featureSizeScale && P.featureSizeScale[size]) || 1 : 1;
+      if (d.cmsCount) return L.upTo + ' ' + money(up(P.cmsBands[0].range[1] * k));
+      var tier = d[size === 'medium' ? 'tierMedium' : size === 'large' ? 'tierLarge' : 'tierSmall'];
+      if (tier != null) return add(tier, tier);
+      return add((d.featureMin || 0) * k, (d.featureMax || 0) * k);
+    }
+    return '';
+  }
+  function paintPrices() {
+    if (!P.showPrices) return;
+    STAGES.forEach(function (st) {
+      st.options.forEach(function (o) {
+        var txt = priceText(st.id, o), el = o.priceEl;
+        if (!txt) return;
+        if (!el) {
+          el = o.priceEl = document.createElement('span');
+          el.setAttribute('data-mwp', 'opt-price');
+          o.el.appendChild(el);
+        }
+        if (el.textContent !== txt) el.textContent = txt;
+        el.classList.toggle('is-none', txt === P.priceLabels.none);
+      });
+    });
+  }
   function refreshOptStates() {
+    paintPrices();
     $$('[data-answer-id]').forEach(function (btn) {
       var stEl = btn.closest('[data-stage]');
       if (!stEl) return;

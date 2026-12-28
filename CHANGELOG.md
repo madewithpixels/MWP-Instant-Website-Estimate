@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.7.0 — 28 December 2026
+
+Each answer shows what it costs, at the right of its row. Desktop only (992px and up).
+
+- Website sizes show their full range, later steps show what they add (+£150–£300), and free answers say "No extra cost". Step 1 has no prices.
+- Content and features follow the website size chosen. Add-ons are rounded outwards to £50 (low end down, high end up).
+- Collections (blog, portfolio, team and so on) show "Up to" the price of one, because their real price depends on how many are picked. Bespoke says "Let’s talk".
+- New prefs: `showPrices` (`false` turns it off) and `priceLabels`. New `prices.css`. Nothing changes in the pricing or the Webflow markup.
+
 ## v4.6.4 — 28 December 2026
 
 The price counts from the figure on screen to the new one.

@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.6.4 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.7.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -329,6 +329,31 @@
   #mwp-adv:not(.mwp-cta-active) [data-mwp='bar-est-figure']::after { display: none; }
 }
 
+
+/* MWP Estimate — what each answer costs, at the right of its row (engine.js writes it).
+ * Desktop only: tablet and mobile rows have no room for it. The third column is
+ * added to the option's own grid (radio, text), so the text never runs under the price. */
+#mwp-adv [data-mwp='opt-price'] { display: none; }
+@media (min-width: 992px) {
+  #mwp-adv [data-answer-id]:has(> [data-mwp='opt-price']) { grid-template-columns: 20px 1fr auto; }
+  #mwp-adv [data-mwp='opt-price'] {
+    display: block;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  #mwp-adv [data-select='multi'] [data-mwp='opt-price'] { grid-row: 1; }
+  #mwp-adv [data-mwp='opt-price'].is-none { opacity: 0.6; }
+  #mwp-adv [data-answer-id]:hover [data-mwp='opt-price'],
+  #mwp-adv .is-selected [data-mwp='opt-price'] { opacity: 1; }
+}
 
 /* MWP Estimate — motion.
  * Steps slide in (from the right going forward, from the left going back), options

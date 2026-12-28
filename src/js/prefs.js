@@ -16,6 +16,9 @@
     rounding: { minDownTo: 250, maxUpTo: 500 },
     /* Running figure shown once a stage-1 answer is picked, before stage 2 prices the build. */
     startFigure: 500,
+    /* What each answer costs, shown at the right of its row on desktop (992px and up). */
+    showPrices: true,
+    priceLabels: { none: 'No extra cost', upTo: 'Up to', consult: 'Let’s talk' },
     /* true = hide the page's Back button on the last stage (the bar's Back still works). */
     hideBackOnLast: false,
     /* Screens where Next scrolls the progress bar to the top (next-top.js). */
