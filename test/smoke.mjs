@@ -234,6 +234,8 @@ await tick();
 {
   const d7 = new JSDOM(`<!doctype html><body>${readFileSync('test/fixture.html', 'utf8')}</body>`, { runScripts: 'outside-only' });
   const w7 = d7.window;
+  const link = w7.document.querySelector('[data-answer-id="team"]');
+  link.setAttribute('href', '/#testimonials'); link.setAttribute('data-r145', '');
   w7.matchMedia = () => ({ matches: false });
   w7.HTMLElement.prototype.scrollIntoView = function () {};
   w7.scrollTo = function () {};
@@ -242,6 +244,7 @@ await tick();
   const opt = (id) => w7.document.querySelector(`[data-answer-id="${id}"]`);
   const price = (id) => { const e = opt(id).querySelector('[data-mwp="opt-price"]'); return e && e.textContent; };
   const go = (id) => { opt(id).click(); w7.document.querySelector('[data-mwp="next"]').click(); };
+  assert.ok([...w7.document.querySelectorAll('[data-answer-id]')].every((e) => !e.hasAttribute('href') && !e.hasAttribute('data-r145') && e.getAttribute('tabindex') === '0'), 'answers are not links, and stay focusable');
   assert.equal(price('new-site'), null, 'step 1 has no prices');
   assert.equal(price('medium'), '£1,000–£3,000', 'website size shows its range');
   assert.equal(price('notsure'), '£1,000', 'single figure when both ends match');

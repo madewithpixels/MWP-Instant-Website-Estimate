@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.8.1 — 28 December 2026
+
+Picking "Testimonials" in step 6 no longer sends the visitor to the Home page. The site's menu script treated that answer as a menu link; answers now lose their `href` when the tool starts (they keep their role and stay focusable).
+
 ## v4.8.0 — 28 December 2026
 
 Each answer moves the total by the price on its button. **Changes what the tool quotes.**

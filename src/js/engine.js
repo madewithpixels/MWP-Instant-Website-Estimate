@@ -51,6 +51,16 @@
       }),
     };
   });
+  /* Answers are buttons, not links. In Webflow they are <a href="#">, and the site's menu
+     script (menu-links-off-home.js) turned the one reading "Testimonials" into a link to
+     the Home page. With no href nothing can treat an answer as a link. */
+  STAGES.forEach(function (st) {
+    st.options.forEach(function (o) {
+      o.el.removeAttribute('href');
+      o.el.removeAttribute('data-r145');
+      if (!o.el.hasAttribute('tabindex')) o.el.setAttribute('tabindex', '0');
+    });
+  });
   function stageById(id) {
     for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return STAGES[i];
     return null;

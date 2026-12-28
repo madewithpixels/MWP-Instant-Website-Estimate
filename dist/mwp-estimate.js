@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.8.0 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.8.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.8.0';
+  window.__MWP_ESTIMATE_LOADED__ = '4.8.1';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -180,6 +180,16 @@
         return { id: o.getAttribute('data-answer-id'), label: o.getAttribute('data-label') || (o.textContent || '').trim(), tags: (o.getAttribute('data-result-tags') || '').split(/\s+/).filter(Boolean), data: d, el: o };
       }),
     };
+  });
+  /* Answers are buttons, not links. In Webflow they are <a href="#">, and the site's menu
+     script (menu-links-off-home.js) turned the one reading "Testimonials" into a link to
+     the Home page. With no href nothing can treat an answer as a link. */
+  STAGES.forEach(function (st) {
+    st.options.forEach(function (o) {
+      o.el.removeAttribute('href');
+      o.el.removeAttribute('data-r145');
+      if (!o.el.hasAttribute('tabindex')) o.el.setAttribute('tabindex', '0');
+    });
   });
   function stageById(id) {
     for (var i = 0; i < STAGES.length; i++) if (STAGES[i].id === id) return STAGES[i];
