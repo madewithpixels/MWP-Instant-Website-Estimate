@@ -11,6 +11,9 @@
 #mwp-adv [data-mwp='bar-next'][hidden] { display: none !important; }
 
 @media screen and (max-width: 991px) {
+  /* Bar height: 3px step strip + 16 + 44 + 16. The sheet rests on it. */
+  #mwp-adv { --mwp-bar-h: 79px; }
+
   /* The bar replaces what it summarises */
   #mwp-adv [data-mwp='bar'] {
     position: fixed;
@@ -21,8 +24,8 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+    padding: 19px 16px calc(16px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
     background-color: var(--mwp-bar-bg, #2b464e);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
@@ -80,26 +83,28 @@
   #mwp-adv [data-mwp='bar-pip'].is-done { background-color: rgba(255, 255, 255, 0.85); }
   #mwp-adv [data-mwp='bar-pip'].is-current { background-color: var(--raspberry, #d94f70); }
 
-  /* Back arrow: a slim ghost button the same height as Next */
+  /* Back arrow: a square ghost button the same height as Next, 16px from everything */
   #mwp-adv [data-mwp='bar-back'] {
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 36px;
-    min-width: 36px;
-    height: 48px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
     padding: 0;
   }
   #mwp-adv [data-mwp='bar-back'][aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
-  #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; min-height: 48px; white-space: nowrap; text-align: center; }
+  #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 44px; padding-top: 0; padding-bottom: 0; white-space: nowrap; text-align: center; }
   #mwp-adv [data-mwp='bar-next'][aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
   #mwp-adv [data-mwp='bar-cta'] {
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
     white-space: nowrap;
     text-align: center;
   }

@@ -109,6 +109,38 @@
 }
 #mwp-adv form .instant-quote-btn > div > div:first-child { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 
+/* Tablet and phone: the open menu's Instant Estimate button sets the proportions (arrow
+   1.3 times the text, dark arrow), and the corners match the form fields (12px outside, 10px in). */
+@media screen and (max-width: 991px) {
+  /* The coloured edge is the padding: 2px, the same weight as the fields (no grey line outside it) */
+  #mwp-adv form .instant-quote-btn { padding: 2px; border-width: 0; border-radius: 12px 12px 0 12px; }
+  #mwp-adv form .instant-quote-btn .button-inner { border-radius: 10px 10px 0 10px; }
+  /* Inner corner = outer corner minus the gap: 12 - 8 = 4px on its side. The gap is as big
+     as the corner on the other layouts (which would give 0), so 4px there too. */
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper { color: var(--slate); border-radius: 4px 4px 0 4px; }
+  #mwp-adv form .instant-quote-btn .gradient-arrow { width: 100%; }
+}
+@media screen and (max-width: 767px), screen and (max-width: 991px) and (orientation: portrait) {
+  #mwp-adv form .instant-quote-btn { font-size: 2.25rem; }
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper {
+    width: 1.3em;
+    height: 1.3em;
+    font-size: 1em;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 991px) and (orientation: portrait) {
+  #mwp-adv form .instant-quote-btn .button-inner { padding: 12px 12px 12px 20px; }
+}
+@media screen and (max-width: 767px) {
+  #mwp-adv form .instant-quote-btn { font-size: min(7.5vw, 2rem); }
+}
+/* Phones on their side: a bigger arrow so the button stands out */
+@media screen and (max-width: 991px) and (orientation: landscape) and (max-height: 500px) {
+  #mwp-adv form .instant-quote-btn { font-size: 1.75rem; }
+  #mwp-adv form .instant-quote-btn .button-inner { padding: 6px 6px 6px 16px; }
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper { width: 60px; height: 60px; }
+}
+
 /* Phone and email links: the icons are inline SVG embeds inside the links in the Designer (Contact CTA Icon); this only keeps the row layout. */
 #mwp-adv [data-mwp='book-tel'],
 #mwp-adv [data-mwp='book-email'] {

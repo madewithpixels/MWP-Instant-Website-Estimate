@@ -1,4 +1,4 @@
-/*! MWP Instant Website Estimate v4.8.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.8.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 /* MWP Estimate — functional CSS.
  * Stage visibility is engine-driven (inline display), so every stage
  * and the contact form stay visible in the Webflow Designer canvas.
@@ -110,6 +110,38 @@
 }
 #mwp-adv form .instant-quote-btn > div > div:first-child { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 
+/* Tablet and phone: the open menu's Instant Estimate button sets the proportions (arrow
+   1.3 times the text, dark arrow), and the corners match the form fields (12px outside, 10px in). */
+@media screen and (max-width: 991px) {
+  /* The coloured edge is the padding: 2px, the same weight as the fields (no grey line outside it) */
+  #mwp-adv form .instant-quote-btn { padding: 2px; border-width: 0; border-radius: 12px 12px 0 12px; }
+  #mwp-adv form .instant-quote-btn .button-inner { border-radius: 10px 10px 0 10px; }
+  /* Inner corner = outer corner minus the gap: 12 - 8 = 4px on its side. The gap is as big
+     as the corner on the other layouts (which would give 0), so 4px there too. */
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper { color: var(--slate); border-radius: 4px 4px 0 4px; }
+  #mwp-adv form .instant-quote-btn .gradient-arrow { width: 100%; }
+}
+@media screen and (max-width: 767px), screen and (max-width: 991px) and (orientation: portrait) {
+  #mwp-adv form .instant-quote-btn { font-size: 2.25rem; }
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper {
+    width: 1.3em;
+    height: 1.3em;
+    font-size: 1em;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 991px) and (orientation: portrait) {
+  #mwp-adv form .instant-quote-btn .button-inner { padding: 12px 12px 12px 20px; }
+}
+@media screen and (max-width: 767px) {
+  #mwp-adv form .instant-quote-btn { font-size: min(7.5vw, 2rem); }
+}
+/* Phones on their side: a bigger arrow so the button stands out */
+@media screen and (max-width: 991px) and (orientation: landscape) and (max-height: 500px) {
+  #mwp-adv form .instant-quote-btn { font-size: 1.75rem; }
+  #mwp-adv form .instant-quote-btn .button-inner { padding: 6px 6px 6px 16px; }
+  #mwp-adv form .instant-quote-btn .grad-arrow-wrapper { width: 60px; height: 60px; }
+}
+
 /* Phone and email links: the icons are inline SVG embeds inside the links in the Designer (Contact CTA Icon); this only keeps the row layout. */
 #mwp-adv [data-mwp='book-tel'],
 #mwp-adv [data-mwp='book-email'] {
@@ -213,6 +245,9 @@
 #mwp-adv [data-mwp='bar-next'][hidden] { display: none !important; }
 
 @media screen and (max-width: 991px) {
+  /* Bar height: 3px step strip + 16 + 44 + 16. The sheet rests on it. */
+  #mwp-adv { --mwp-bar-h: 79px; }
+
   /* The bar replaces what it summarises */
   #mwp-adv [data-mwp='bar'] {
     position: fixed;
@@ -223,8 +258,8 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+    padding: 19px 16px calc(16px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
     background-color: var(--mwp-bar-bg, #2b464e);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
@@ -282,26 +317,28 @@
   #mwp-adv [data-mwp='bar-pip'].is-done { background-color: rgba(255, 255, 255, 0.85); }
   #mwp-adv [data-mwp='bar-pip'].is-current { background-color: var(--raspberry, #d94f70); }
 
-  /* Back arrow: a slim ghost button the same height as Next */
+  /* Back arrow: a square ghost button the same height as Next, 16px from everything */
   #mwp-adv [data-mwp='bar-back'] {
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 36px;
-    min-width: 36px;
-    height: 48px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
     padding: 0;
   }
   #mwp-adv [data-mwp='bar-back'][aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
-  #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; min-height: 48px; white-space: nowrap; text-align: center; }
+  #mwp-adv [data-mwp='bar-next'] { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 44px; padding-top: 0; padding-bottom: 0; white-space: nowrap; text-align: center; }
   #mwp-adv [data-mwp='bar-next'][aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
   #mwp-adv [data-mwp='bar-cta'] {
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
     white-space: nowrap;
     text-align: center;
   }
@@ -403,4 +440,113 @@
     animation: mwp-drop calc(var(--_tuning---estimate-form-drop-ms, 550) * 1ms) var(--mwp-ease, cubic-bezier(0.22, 0.61, 0.36, 1)) calc(var(--_tuning---estimate-form-drop-delay-ms, 120) * 1ms) backwards;
   }
   #mwp-adv.mwp-cta-active [data-mwp='contact'] ~ [data-mwp='contact'] { animation-delay: calc((var(--_tuning---estimate-form-drop-delay-ms, 120) + var(--_tuning---estimate-form-drop-stagger-ms, 120)) * 1ms); }
+}
+
+/* MWP Estimate — Get in touch screen and phone-landscape bar (991px and below).
+ * Loads last: it overrides dock.css and bar.css.
+ */
+
+/* ---- Get in touch screen (last step, sheet open) ----
+   Three layouts. .is-sheet-open is set on the bar by bar.js. */
+
+/* Phones: fills the screen above the bar. The bar shows the price, so it isn't
+   repeated. The top padding clears the menu buttons. top + bottom (not a height)
+   so there is no gap when Safari's toolbar moves. */
+@media screen and (max-width: 767px) {
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open {
+    top: 0;
+    max-height: none;
+    padding-top: 110px;
+    border-radius: 0;
+  }
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open [data-mwp='est'] { display: none; }
+}
+
+/* Upright tablets: sits 2rem under the nav (its buttons end at 109px) and runs to
+   the bottom. The bar moves to the top of the sheet: steps, Back, price. */
+@media screen and (min-width: 768px) and (max-width: 991px) and (orientation: portrait) {
+  #mwp-adv { --mwp-sheet-top: calc(109px + 2rem); --mwp-sheet-head: 128px; }
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open {
+    top: var(--mwp-sheet-top);
+    bottom: 0;
+    max-height: none;
+    padding: calc(var(--mwp-sheet-head) + 8px) 2rem 2rem;
+    overscroll-behavior: contain;
+  }
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open [data-mwp='graph-h'],
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open [data-mwp='est'] { display: none; }
+  #mwp-adv [data-mwp='bar'].is-sheet-open {
+    top: var(--mwp-sheet-top);
+    bottom: auto;
+    height: var(--mwp-sheet-head);
+    padding: 8px 2rem 0;
+    gap: 20px;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    background-color: var(--slate);
+    box-shadow: none;
+  }
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-est-label'] {
+    font-family: var(--_typography---serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    opacity: 1;
+  }
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-est-figure'] {
+    font-family: var(--_typography---serif);
+    font-size: 3rem;
+    font-weight: 700;
+  }
+  /* As tall as the text beside it: top of the label's capitals to the price's baseline.
+     The bottom margin lifts it 3px to line up. */
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-back'] { width: 64px; height: 64px; margin-bottom: 6px; }
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-back'] svg { width: 28px; height: 28px; }
+}
+
+/* Phones on their side: a slimmer bar for the questions. On the last step the sheet
+   fills the screen, Back and the price sit between the menu buttons, and the form
+   goes to two columns so it fits with its button. */
+@media screen and (max-width: 991px) and (orientation: landscape) and (max-height: 500px) {
+  #mwp-adv {
+    --mwp-bar-h: 57px;
+    /* The nav's round buttons: distance from the top, size, distance from the side */
+    --mwp-head-top: 37px;
+    --mwp-head-h: 72px;
+    --mwp-head-x: 32px;
+  }
+  #mwp-adv [data-mwp='bar'] { padding: 8px calc(16px + env(safe-area-inset-right, 0px)) calc(5px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px)); }
+  #mwp-adv [data-mwp='bar'] [data-mwp='bar-est-label'] { display: none; }
+
+  #mwp-adv [data-mwp='graph-col'].is-open [data-mwp='bars'] { display: none; }
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open {
+    top: 0;
+    bottom: 0;
+    max-height: none;
+    border-radius: 0;
+    padding: calc(var(--mwp-head-top) + var(--mwp-head-h) + 14px) calc(var(--mwp-head-x) + env(safe-area-inset-right, 0px)) 24px calc(var(--mwp-head-x) + env(safe-area-inset-left, 0px));
+  }
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open [data-mwp='graph-h'],
+  #mwp-adv.mwp-cta-active [data-mwp='graph-col'].is-open [data-mwp='est'] { display: none; }
+  #mwp-adv [data-mwp='bar'].is-sheet-open {
+    top: 0;
+    bottom: auto;
+    height: calc(var(--mwp-head-top) + var(--mwp-head-h) + 8px);
+    padding: var(--mwp-head-top) 0 8px calc(var(--mwp-head-x) + var(--mwp-head-h) + 16px + env(safe-area-inset-left, 0px));
+    background-color: var(--slate);
+    box-shadow: none;
+  }
+  #mwp-adv [data-mwp='bar'].is-sheet-open [data-mwp='bar-est-figure'] {
+    font-family: var(--_typography---serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  #mwp-adv.mwp-cta-active form { grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 0; }
+  #mwp-adv.mwp-cta-active form .mwp-field-wrap { grid-column: 1; }
+  #mwp-adv.mwp-cta-active form .mwp-field-wrap:has(textarea) { grid-column: 2; grid-row: 1 / span 2; }
+  #mwp-adv.mwp-cta-active form .mwp-field-wrap textarea { display: block; height: 100%; min-height: 0; }
+  #mwp-adv.mwp-cta-active form .mwp-submit-wrap { grid-column: 1 / -1; grid-row: 3; }
+}
+@media screen and (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
+  #mwp-adv { --mwp-head-top: 29px; --mwp-head-h: 64px; --mwp-head-x: 25px; }
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.8.2 — 30 December 2026
+
+Get in touch screen on phones and tablets.
+
+- **Phones:** the sheet fills the screen above the bar and no longer repeats the price.
+- **Upright tablets:** the sheet sits 2rem under the nav and covers the page heading. The bar moves to the top of the sheet: steps along the edge, Back beside the price.
+- **Phones on their side:** the sheet fills the screen, with Back and the price between the menu buttons and the form in two columns, so the form and its button fit. The question steps get a slimmer bar.
+- **Get in touch button:** the proportions of the open menu's button, a dark arrow, and corners and edge weight that match the fields.
+- **Back button:** square on every layout (44px, 64px in the tablet sheet), with an even 16px around it in the bar.
+- Back from the form closes the sheet. Before, it stayed open over the question.
+- Goes with a Webflow change: the "Prefer telephone or email?" heading (`MWP Graph Heading` + `Book`) is shown at Mobile landscape and below.
+
 ## v4.8.1 — 28 December 2026
 
 Picking "Testimonials" in step 6 no longer sends the visitor to the Home page. The site's menu script treated that answer as a menu link; answers now lose their `href` when the tool starts (they keep their role and stay focusable).

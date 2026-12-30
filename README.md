@@ -35,6 +35,7 @@ src/css/
   dock.css         Mobile dock rules that depend on JS-toggled parent classes.
   next-top.css     Top Next button: no-wrap and disabled state.
   bar.css          Tablet/mobile bottom bar layout (991px and below).
+  contact-sheet.css  Get in touch screen per device, phone-landscape bar. Loads last.
 dist/              Built files served by jsDelivr (committed on purpose).
 test/              jsdom smoke test against a minimal copy of the markup.
 webflow/           Paste-ready snippets for Webflow custom code.

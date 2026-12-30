@@ -1,8 +1,8 @@
-/*! MWP Instant Website Estimate v4.8.1 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
+/*! MWP Instant Website Estimate v4.8.2 | madewithpixels.co.uk | github.com/madewithpixels/MWP-Instant-Website-Estimate */
 (function () {
   'use strict';
   if (window.__MWP_ESTIMATE_LOADED__) return;
-  window.__MWP_ESTIMATE_LOADED__ = '4.8.1';
+  window.__MWP_ESTIMATE_LOADED__ = '4.8.2';
   function run() {
 /* ---- prefs.js ---- */
 /* MWP Assessment — default SETTINGS.
@@ -899,6 +899,23 @@
      sheet with the contact form. */
   function contact() { return root.classList.contains('mwp-cta-active'); }
 
+  /* Upright tablets: the sheet starts under the nav, so the page goes to the top
+     to put its heading behind the sheet, and back where it was on closing. */
+  var pageY = null;
+  function jump(y) {
+    if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  }
+  function pageUnderSheet(on) {
+    if (on && window.matchMedia('(min-width: 768px) and (max-width: 991px) and (orientation: portrait)').matches) {
+      pageY = window.scrollY;
+      jump(0);
+    } else if (!on && pageY !== null) {
+      jump(pageY);
+      pageY = null;
+    }
+  }
+
   /* Only write when something changed: the observer below watches the whole
      widget, bar included, so an unconditional write would retrigger sync(). */
   function setText(el, v) { if (el.textContent !== v) el.textContent = v; }
@@ -926,7 +943,11 @@
     setAttr(barNext, 'aria-disabled', !contact() && main.getAttribute('aria-disabled') === 'true' ? 'true' : 'false');
     setAttr(barEst, 'aria-expanded', open ? 'true' : 'false');
     /* The form button is in the open sheet, so the bar doesn't offer it twice */
-    if (bar.classList.contains('is-sheet-open') !== (open && contact())) bar.classList.toggle('is-sheet-open', open && contact());
+    var full = open && contact();
+    if (bar.classList.contains('is-sheet-open') !== full) {
+      bar.classList.toggle('is-sheet-open', full);
+      pageUnderSheet(full);
+    }
   }
 
   function openSheet(e) {
@@ -943,6 +964,8 @@
   });
   barBack.addEventListener('click', function (e) {
     e.preventDefault();
+    /* Leaving the contact form closes its sheet, so the question is in view */
+    if (contact() && dock) dock.classList.remove('is-open');
     if (back && !back.disabled) back.click();
   });
   barEst.addEventListener('click', function () {
